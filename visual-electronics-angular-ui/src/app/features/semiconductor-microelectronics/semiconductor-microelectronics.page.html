@@ -1,0 +1,337 @@
+<section class="semiconductor-microelectronics-page">
+  <header class="semiconductor-microelectronics-page__hero">
+    <p class="semiconductor-microelectronics-page__eyebrow">Phase 15 · In Progress</p>
+    <h2>Semiconductor Microelectronics Workbench</h2>
+    <p>
+      Explore deterministic device curves, transistor bias points, gate-drive behavior, and
+      small-signal gain in a Phase 15 Angular workbench.
+    </p>
+    <p class="semiconductor-microelectronics-page__status">Phase progress {{ phaseProgress }}%</p>
+  </header>
+
+  <section
+    class="semiconductor-microelectronics-page__presets"
+    aria-label="Semiconductor microelectronics presets"
+  >
+    @for (preset of presets; track preset.id) {
+      <button
+        type="button"
+        class="semiconductor-microelectronics-page__preset"
+        [class.semiconductor-microelectronics-page__preset-active]="preset.id === activePreset().id"
+        (click)="selectPreset(preset.id)"
+      >
+        <strong>{{ preset.title }}</strong>
+        <span>{{ preset.summary }}</span>
+      </button>
+    }
+  </section>
+
+  <section class="semiconductor-microelectronics-page__workspace">
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Preset library</h3>
+      <p>
+        Choose a deterministic Phase 15 semiconductor scenario and inspect its authored learning
+        goals.
+      </p>
+      <ul class="semiconductor-microelectronics-page__learning-goals">
+        @for (goal of activePreset().learningGoals; track $index) {
+          <li>{{ goal }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Device schematic</h3>
+      <p>{{ rendererStatus.summary }}</p>
+      <canvas
+        #previewCanvas
+        width="620"
+        height="220"
+        aria-label="Canvas preview of the selected semiconductor microelectronics diagram"
+      ></canvas>
+      <ul class="semiconductor-microelectronics-page__primitive-list">
+        @for (primitive of workingPreset().scene; track primitive.id) {
+          <li>
+            <span>{{ primitive.kind }}</span>
+            <strong>{{ primitive.label }}</strong>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Editable parameters</h3>
+      <form class="semiconductor-microelectronics-page__analysis-form" [formGroup]="analysisForm">
+        <label>
+          <span>Time window (ms)</span>
+          <input type="number" formControlName="durationMs" min="500" max="20000" />
+        </label>
+        <label>
+          <span>Samples</span>
+          <input type="number" formControlName="sampleCount" min="5" max="65" />
+        </label>
+      </form>
+      <div class="semiconductor-microelectronics-page__controls">
+        @for (component of activePreset().components; track component.id) {
+          <label>
+            <span>{{ component.label }}</span>
+            <input
+              type="number"
+              [value]="componentValue(component.id)"
+              (input)="updateComponent(component.id, $event)"
+            />
+          </label>
+        }
+      </div>
+      @if (presetActions().length > 0) {
+        <div class="semiconductor-microelectronics-page__scenario-panel">
+          <div class="semiconductor-microelectronics-page__scenario-header">
+            <div>
+              <h4>Preset scenarios</h4>
+              <p>
+                Apply guided semiconductor changes for the active preset, or reset to the authored
+                baseline.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="semiconductor-microelectronics-page__scenario-reset"
+              (click)="resetPresetValues()"
+            >
+              Reset preset
+            </button>
+          </div>
+          <div class="semiconductor-microelectronics-page__scenario-actions">
+            @for (action of presetActions(); track action.id) {
+              <button
+                type="button"
+                class="semiconductor-microelectronics-page__scenario-action"
+                (click)="applyPresetAction(action.id)"
+              >
+                <strong>{{ action.label }}</strong>
+                <span>{{ action.detail }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Derived metrics</h3>
+      <ul class="semiconductor-microelectronics-page__metric-list">
+        @for (metric of metrics(); track metric.label) {
+          <li>{{ metric.label }}: {{ metric.value }} {{ metric.unit }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Curve and transient viewer</h3>
+      <p>{{ waveformSummary() }}</p>
+      <p>Phase 15 contract: {{ activePreset().analysisFocus }}</p>
+      <svg
+        class="semiconductor-microelectronics-page__waveform-svg"
+        [attr.viewBox]="'0 0 620 ' + waveformHeight()"
+        role="img"
+        aria-label="Semiconductor waveform viewer for the selected preset"
+      >
+        <rect x="0" y="0" width="620" [attr.height]="waveformHeight()" rx="16" ry="16"></rect>
+        @for (lane of waveformLanes(); track lane.signalId) {
+          <rect
+            class="semiconductor-microelectronics-page__wave-lane-row"
+            x="8"
+            [attr.y]="lane.rowTop"
+            width="604"
+            [attr.height]="lane.rowBottom - lane.rowTop"
+            rx="10"
+            ry="10"
+          ></rect>
+        }
+        @for (line of waveformGridLines(); track line.id) {
+          <path
+            class="semiconductor-microelectronics-page__wave-grid"
+            [attr.d]="'M8 ' + line.y + ' H612'"
+          ></path>
+          <path
+            class="semiconductor-microelectronics-page__wave-grid semiconductor-microelectronics-page__wave-grid--mid"
+            [attr.d]="'M112 ' + line.midY + ' H604'"
+          ></path>
+        }
+        @for (lane of waveformLanes(); track lane.signalId) {
+          <path class="semiconductor-microelectronics-page__wave-lane" [attr.d]="lane.path"></path>
+          <text
+            class="semiconductor-microelectronics-page__wave-label"
+            x="20"
+            [attr.y]="lane.labelY"
+          >
+            {{ lane.signalId.toUpperCase() }}={{ lane.currentLabel }}
+          </text>
+          <text
+            class="semiconductor-microelectronics-page__wave-level semiconductor-microelectronics-page__wave-level--high"
+            x="86"
+            [attr.y]="lane.maxY + 4"
+          >
+            {{ lane.maxLabel }}
+          </text>
+          <text
+            class="semiconductor-microelectronics-page__wave-level semiconductor-microelectronics-page__wave-level--low"
+            x="86"
+            [attr.y]="lane.minY + 4"
+          >
+            {{ lane.minLabel }}
+          </text>
+        }
+      </svg>
+      <p>Final primary lane: {{ finalSignalSummary() }}</p>
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Fixture checkpoints</h3>
+      <p>{{ checkpointSummary() }}</p>
+      <div class="semiconductor-microelectronics-page__checkpoint-grid">
+        @for (checkpoint of parityCheckpointCards(); track checkpoint.id) {
+          <article
+            class="semiconductor-microelectronics-page__checkpoint-card"
+            [class.semiconductor-microelectronics-page__checkpoint-card--mismatch]="
+              checkpoint.mismatchedSignalCount > 0
+            "
+          >
+            <div class="semiconductor-microelectronics-page__checkpoint-header">
+              <p>Sample {{ checkpoint.sampleIndex }}</p>
+              <strong>{{ formatValue(checkpoint.timeMs) }} ms</strong>
+            </div>
+            <ul class="semiconductor-microelectronics-page__checkpoint-signals">
+              @for (signalRow of checkpoint.signalRows; track signalRow.id) {
+                <li class="semiconductor-microelectronics-page__checkpoint-row">
+                  <span>{{ signalRow.signalId }}</span>
+                  <span
+                    >Expected {{ signalRow.expectedLabel }} · Actual
+                    {{ signalRow.actualLabel }}</span
+                  >
+                  <strong>{{ signalRow.matchesFixture ? "match" : "drift" }}</strong>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="semiconductor-microelectronics-page__panel">
+      <h3>Phase 15 contract</h3>
+      <ul class="semiconductor-microelectronics-page__contract-list">
+        <li>
+          <span>Format</span><strong>{{ parityPack.formatVersion }}</strong>
+        </li>
+        <li>
+          <span>Domain</span><strong>{{ parityPack.domain }}</strong>
+        </li>
+        <li>
+          <span>Presets</span><strong>{{ parityPack.presets.length }}</strong>
+        </li>
+        <li>
+          <span>Fixtures</span><strong>{{ parityPack.fixtures.length }}</strong>
+        </li>
+      </ul>
+      <div class="semiconductor-microelectronics-page__parity-actions">
+        <button
+          type="button"
+          class="semiconductor-microelectronics-page__parity-button"
+          (click)="downloadParityPack()"
+        >
+          Download Phase 15 parity pack
+        </button>
+        <label class="semiconductor-microelectronics-page__parity-input">
+          <span>Verify imported parity pack</span>
+          <input type="file" accept="application/json,.json" (change)="importParityPack($event)" />
+        </label>
+      </div>
+      <div
+        class="semiconductor-microelectronics-page__parity-status"
+        [class.semiconductor-microelectronics-page__parity-status--success]="
+          parityImportStatus().tone === 'success'
+        "
+        [class.semiconductor-microelectronics-page__parity-status--warning]="
+          parityImportStatus().tone === 'warning'
+        "
+        [class.semiconductor-microelectronics-page__parity-status--error]="
+          parityImportStatus().tone === 'error'
+        "
+      >
+        <p>{{ parityImportStatus().summary }}</p>
+        <small>{{ parityImportStatus().detail }}</small>
+        @if (parityImportStatus().importedFormatVersion) {
+          <ul class="semiconductor-microelectronics-page__imported-meta">
+            <li>
+              <span>Imported format</span>
+              <strong>{{ parityImportStatus().importedFormatVersion }}</strong>
+            </li>
+            <li>
+              <span>Imported presets</span>
+              <strong>{{ parityImportStatus().importedPresetCount }}</strong>
+            </li>
+            <li>
+              <span>Imported fixtures</span>
+              <strong>{{ parityImportStatus().importedFixtureCount }}</strong>
+            </li>
+            <li>
+              <span>Generated at</span>
+              <strong>{{ parityImportStatus().importedGeneratedAt }}</strong>
+            </li>
+          </ul>
+        }
+        @if (
+          parityImportStatus().missingPresetIds.length > 0 ||
+          parityImportStatus().extraPresetIds.length > 0 ||
+          parityImportStatus().missingFixtureIds.length > 0 ||
+          parityImportStatus().extraFixtureIds.length > 0
+        ) {
+          <div class="semiconductor-microelectronics-page__imported-deltas">
+            @if (parityImportStatus().missingPresetIds.length > 0) {
+              <div>
+                <h4>Missing presets</h4>
+                <ul class="semiconductor-microelectronics-page__delta-list">
+                  @for (presetId of parityImportStatus().missingPresetIds; track presetId) {
+                    <li>{{ presetId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().extraPresetIds.length > 0) {
+              <div>
+                <h4>Extra presets</h4>
+                <ul class="semiconductor-microelectronics-page__delta-list">
+                  @for (presetId of parityImportStatus().extraPresetIds; track presetId) {
+                    <li>{{ presetId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().missingFixtureIds.length > 0) {
+              <div>
+                <h4>Missing fixtures</h4>
+                <ul class="semiconductor-microelectronics-page__delta-list">
+                  @for (fixtureId of parityImportStatus().missingFixtureIds; track fixtureId) {
+                    <li>{{ fixtureId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().extraFixtureIds.length > 0) {
+              <div>
+                <h4>Extra fixtures</h4>
+                <ul class="semiconductor-microelectronics-page__delta-list">
+                  @for (fixtureId of parityImportStatus().extraFixtureIds; track fixtureId) {
+                    <li>{{ fixtureId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <pre>{{ parityPackJson }}</pre>
+    </div>
+  </section>
+</section>

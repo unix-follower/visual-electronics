@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  color: #eff6ff;
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 26%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 22%),
+    linear-gradient(180deg, #020617 0%, #071226 100%);
+}
+
+.app-shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.app-shell__copy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.app-shell__eyebrow,
+.app-shell__summary,
+.app-shell__link {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.app-shell__eyebrow {
+  color: #93c5fd;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.app-shell__title {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  line-height: 1.05;
+}
+
+.app-shell__summary {
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.app-shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: end;
+}
+
+.app-shell__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: 999px;
+  color: #dbeafe;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.72);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.app-shell__link:hover,
+.app-shell__link:focus-visible {
+  outline: none;
+  border-color: rgba(96, 165, 250, 0.62);
+  background: rgba(30, 41, 59, 0.84);
+  transform: translateY(-1px);
+}
+
+.app-shell__link-active {
+  border-color: rgba(245, 158, 11, 0.72);
+  background: rgba(146, 64, 14, 0.32);
+  color: #fef3c7;
+}
+
+.app-shell__content {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 860px) {
+  .app-shell__header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .app-shell__nav {
+    justify-content: start;
+  }
+}

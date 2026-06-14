@@ -1,0 +1,410 @@
+<section class="rf-page">
+  <header class="rf-page__hero">
+    <div>
+      <p class="rf-page__eyebrow">Phase 7 · {{ phaseProgress }}%</p>
+      <h2 class="rf-page__title">RF & microwave workbench</h2>
+      <p class="rf-page__summary">
+        Phase 7 completes the RF workbench with a live schematic preview, deterministic
+        parity-backed metrics, guided scenario controls, and instrument-style time plus frequency
+        inspection with pointer, keyboard, and locked-reference comparison.
+      </p>
+    </div>
+
+    <div class="rf-page__status-grid" aria-label="Renderer status summary">
+      <article class="rf-page__status-card">
+        <p>Preferred renderer</p>
+        <strong>{{ rendererStatus().preferred }}</strong>
+      </article>
+      <article class="rf-page__status-card">
+        <p>Active preview</p>
+        <strong>{{ rendererStatus().active }}</strong>
+      </article>
+      <article class="rf-page__status-card">
+        <p>Current slice</p>
+        <strong>Phase 7 complete</strong>
+      </article>
+    </div>
+  </header>
+
+  <section class="rf-page__layout" aria-label="RF workbench overview">
+    <aside class="rf-page__panel rf-page__panel--presets">
+      <h3>Preset library</h3>
+      <p class="rf-page__panel-summary">{{ rendererStatus().summary }}</p>
+      <div class="rf-page__preset-list">
+        @for (preset of presets; track trackByPreset($index, preset)) {
+          <button
+            type="button"
+            class="rf-page__preset-button"
+            [class.rf-page__preset-button--active]="preset.id === activePreset().id"
+            (click)="selectPreset(preset.id)"
+          >
+            <span>{{ preset.title }}</span>
+            <small>{{ preset.analysisFocus }} / {{ preset.usageFrequency }}</small>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <div class="rf-page__panel rf-page__panel--detail">
+      <header class="rf-page__preset-header">
+        <h3>{{ activeCircuit().title }}</h3>
+        <p>{{ activeCircuit().summary }}</p>
+      </header>
+
+      <section class="rf-page__analysis-card">
+        <div class="rf-page__analysis-copy">
+          <h4>Analysis settings</h4>
+          <p>Adjust preview duration and sample density before comparing the active RF preset.</p>
+        </div>
+        <form class="rf-page__analysis-form" [formGroup]="analysisForm">
+          <label>
+            <span>Time window (ns)</span>
+            <input type="number" formControlName="durationNs" min="2" max="2000" />
+          </label>
+          <label>
+            <span>Waveform samples</span>
+            <input type="number" formControlName="waveformSamples" min="5" max="160" />
+          </label>
+          <label>
+            <span>Sweep samples</span>
+            <input type="number" formControlName="sweepSamples" min="5" max="160" />
+          </label>
+        </form>
+      </section>
+
+      <section class="rf-page__canvas-card" aria-labelledby="rf-schematic-title">
+        <div class="rf-page__canvas-copy">
+          <h4 id="rf-schematic-title">Schematic preview</h4>
+          <p>
+            Block-style RF geometry is rendered directly from the authored scene primitives for the
+            selected preset.
+          </p>
+        </div>
+        <canvas
+          #previewCanvas
+          class="rf-page__canvas"
+          width="460"
+          height="260"
+          aria-label="Canvas preview of the selected RF circuit"
+        ></canvas>
+        <ul class="rf-page__primitive-summary">
+          @for (primitive of activeCircuit().scene; track trackByPrimitive($index, primitive)) {
+            @if (primitive.label) {
+              <li>
+                <span>{{ primitive.kind }}</span>
+                <strong>{{ primitive.label }}</strong>
+              </li>
+            }
+          }
+        </ul>
+      </section>
+
+      <div class="rf-page__grid">
+        <section class="rf-page__card rf-page__card--editor">
+          <h4>Component editor</h4>
+          <form class="rf-page__component-form" [formGroup]="componentForm">
+            @for (
+              component of activeCircuit().components;
+              track trackByComponent($index, component)
+            ) {
+              <label class="rf-page__component-field">
+                <span>{{ component.label }} / {{ component.kind }}</span>
+                <div class="rf-page__component-input-row">
+                  <input type="number" [formControlName]="component.id" step="any" />
+                  <strong>{{ component.unit }}</strong>
+                </div>
+              </label>
+            }
+          </form>
+
+          @if (presetActions().length > 0) {
+            <section class="rf-page__scenario-panel" aria-label="Preset interaction scenarios">
+              <div class="rf-page__scenario-header">
+                <div>
+                  <h5>Preset scenarios</h5>
+                  <p>
+                    Apply guided RF adjustments for the active preset or reset to the authored
+                    baseline.
+                  </p>
+                </div>
+                <button type="button" class="rf-page__scenario-reset" (click)="resetPresetValues()">
+                  Reset preset
+                </button>
+              </div>
+              <div class="rf-page__scenario-actions">
+                @for (action of presetActions(); track action.id) {
+                  <button
+                    type="button"
+                    class="rf-page__scenario-action"
+                    (click)="applyPresetAction(action.id)"
+                  >
+                    <strong>{{ action.label }}</strong>
+                    <span>{{ action.detail }}</span>
+                  </button>
+                }
+              </div>
+            </section>
+          }
+        </section>
+
+        <section class="rf-page__card">
+          <h4>Metrics</h4>
+          <ul>
+            @for (metric of metrics(); track trackByMetric($index, metric)) {
+              <li>
+                <span>{{ metric.label }}</span>
+                <strong>{{ formatValue(metric.value) }} {{ metric.unit }}</strong>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="rf-page__card">
+          <h4>Time-domain preview</h4>
+          <p class="rf-page__card-summary">
+            {{ waveformPreview().length }} samples across
+            {{ formatValue(analysisForm.getRawValue().durationNs) }} ns.
+          </p>
+          <section class="rf-page__instrument" aria-label="Waveform instrument display">
+            <header class="rf-page__instrument-header">
+              <div>
+                <p class="rf-page__instrument-label">Waveform scope</p>
+                <strong>{{ waveformPlot().series.length }} active traces</strong>
+                @if (hasWaveformReference()) {
+                  <div class="rf-page__instrument-badges">
+                    <span class="rf-page__instrument-badge">Reference lock</span>
+                    <span class="rf-page__instrument-badge rf-page__instrument-badge--value">{{
+                      waveformReferenceLabel()
+                    }}</span>
+                  </div>
+                }
+              </div>
+              <span>{{ waveformSelection().label }}</span>
+            </header>
+            <svg
+              viewBox="0 0 100 100"
+              class="rf-page__instrument-plot"
+              role="img"
+              aria-label="RF waveform traces"
+              (mousemove)="trackWaveformPointer($event)"
+            >
+              <path
+                class="rf-page__instrument-grid"
+                d="M 0 20 H 100 M 0 50 H 100 M 0 80 H 100 M 20 0 V 100 M 50 0 V 100 M 80 0 V 100"
+              />
+              @if (hasWaveformReference()) {
+                <line
+                  class="rf-page__marker-line rf-page__marker-line--reference"
+                  [attr.x1]="waveformReferenceMarkerX()"
+                  [attr.x2]="waveformReferenceMarkerX()"
+                  y1="8"
+                  y2="92"
+                ></line>
+              }
+              @if (waveformSelection().sample) {
+                <line
+                  class="rf-page__marker-line"
+                  [attr.x1]="waveformSelection().markerX"
+                  [attr.x2]="waveformSelection().markerX"
+                  y1="8"
+                  y2="92"
+                ></line>
+              }
+              @for (series of waveformPlot().series; track series.key) {
+                <polyline
+                  [class]="'rf-page__trace rf-page__trace--' + series.key"
+                  [attr.points]="series.points"
+                  [attr.stroke]="series.color"
+                ></polyline>
+              }
+            </svg>
+            @if (waveformSelection().sample) {
+              <div class="rf-page__instrument-readout">
+                <strong>Marker readout</strong>
+                <span>{{ waveformSelection().label }}</span>
+                <code>{{ formatSignalRecord(waveformSelection().sample!.signals) }}</code>
+                <div class="rf-page__compare-actions">
+                  <button
+                    type="button"
+                    class="rf-page__compare-button"
+                    (click)="captureWaveformReference()"
+                  >
+                    Capture reference
+                  </button>
+                  <button
+                    type="button"
+                    class="rf-page__compare-button"
+                    (click)="clearWaveformReference()"
+                  >
+                    Clear reference
+                  </button>
+                </div>
+              </div>
+            }
+            @if (waveformDelta().length > 0) {
+              <div class="rf-page__compare-panel" aria-label="Waveform comparison panel">
+                <strong>Delta from {{ waveformReferenceLabel() }}</strong>
+                <ul>
+                  @for (row of waveformDelta(); track row.key) {
+                    <li>
+                      <span>{{ row.key }}</span>
+                      <strong>{{ formatDelta(row.delta) }}</strong>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+            <div class="rf-page__marker-strip" aria-label="Waveform marker selector">
+              @for (marker of waveformMarkers(); track marker.index) {
+                <button
+                  type="button"
+                  class="rf-page__marker-chip"
+                  [attr.aria-pressed]="isWaveformMarkerSelected(marker.index)"
+                  [class.rf-page__marker-chip--active]="isWaveformMarkerSelected(marker.index)"
+                  (keydown)="handleWaveformMarkerKeydown(marker.index, $event)"
+                  (click)="selectWaveformMarker(marker.index)"
+                >
+                  {{ marker.label }}
+                </button>
+              }
+            </div>
+            <div class="rf-page__legend">
+              @for (series of waveformPlot().series; track series.key) {
+                <div class="rf-page__legend-item">
+                  <span class="rf-page__legend-swatch" [style.background]="series.color"></span>
+                  <strong>{{ series.key }}</strong>
+                  <small>{{ formatValue(series.latestValue) }}</small>
+                </div>
+              }
+            </div>
+          </section>
+        </section>
+
+        <section class="rf-page__card">
+          <h4>Frequency preview</h4>
+          <p class="rf-page__card-summary">
+            {{ sweepPreview().length }} sweep points from
+            {{ formatValue(sweepPreview()[0]?.frequencyMHz ?? 0) }} to
+            {{ formatValue(sweepPreview()[sweepPreview().length - 1]?.frequencyMHz ?? 0) }} MHz.
+          </p>
+          <section
+            class="rf-page__instrument rf-page__instrument--spectrum"
+            aria-label="Frequency instrument display"
+          >
+            <header class="rf-page__instrument-header">
+              <div>
+                <p class="rf-page__instrument-label">Spectrum readout</p>
+                <strong>{{ sweepPlot().bars.length }} active traces</strong>
+                @if (sweepReferenceBars().length > 0) {
+                  <div class="rf-page__instrument-badges">
+                    <span class="rf-page__instrument-badge">Reference lock</span>
+                    <span class="rf-page__instrument-badge rf-page__instrument-badge--value">{{
+                      sweepReferenceLabel()
+                    }}</span>
+                  </div>
+                }
+              </div>
+              <span>{{ sweepSelection().label }}</span>
+            </header>
+            <svg
+              viewBox="0 0 100 100"
+              class="rf-page__instrument-plot"
+              role="img"
+              aria-label="RF sweep bars"
+              (mousemove)="trackSweepPointer($event)"
+            >
+              <path class="rf-page__instrument-grid" d="M 0 25 H 100 M 0 50 H 100 M 0 75 H 100" />
+              @for (bar of sweepReferenceBars(); track bar.key) {
+                <rect
+                  class="rf-page__spectrum-reference-bar"
+                  [attr.x]="bar.x"
+                  [attr.y]="bar.y"
+                  [attr.width]="bar.width"
+                  [attr.height]="bar.height"
+                ></rect>
+              }
+              @for (bar of sweepPlot().bars; track bar.key) {
+                <rect
+                  class="rf-page__spectrum-bar"
+                  [attr.x]="bar.x"
+                  [attr.y]="bar.y"
+                  [attr.width]="bar.width"
+                  [attr.height]="bar.height"
+                  [attr.fill]="bar.color"
+                ></rect>
+              }
+            </svg>
+            @if (sweepSelection().sample) {
+              <div class="rf-page__instrument-readout">
+                <strong>Marker readout</strong>
+                <span>{{ sweepSelection().label }}</span>
+                <code>{{ formatSignalRecord(sweepSelection().sample!.traces) }}</code>
+                <div class="rf-page__compare-actions">
+                  <button
+                    type="button"
+                    class="rf-page__compare-button"
+                    (click)="captureSweepReference()"
+                  >
+                    Capture reference
+                  </button>
+                  <button
+                    type="button"
+                    class="rf-page__compare-button"
+                    (click)="clearSweepReference()"
+                  >
+                    Clear reference
+                  </button>
+                </div>
+              </div>
+            }
+            @if (sweepDelta().length > 0) {
+              <div class="rf-page__compare-panel" aria-label="Frequency comparison panel">
+                <strong>Delta from {{ sweepReferenceLabel() }}</strong>
+                <ul>
+                  @for (row of sweepDelta(); track row.key) {
+                    <li>
+                      <span>{{ row.key }}</span>
+                      <strong>{{ formatDelta(row.delta) }}</strong>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+            <div class="rf-page__marker-strip" aria-label="Frequency marker selector">
+              @for (marker of sweepMarkers(); track marker.index) {
+                <button
+                  type="button"
+                  class="rf-page__marker-chip"
+                  [attr.aria-pressed]="isSweepMarkerSelected(marker.index)"
+                  [class.rf-page__marker-chip--active]="isSweepMarkerSelected(marker.index)"
+                  (keydown)="handleSweepMarkerKeydown(marker.index, $event)"
+                  (click)="selectSweepMarker(marker.index)"
+                >
+                  {{ marker.label }}
+                </button>
+              }
+            </div>
+            <div class="rf-page__legend">
+              @for (bar of sweepPlot().bars; track bar.key) {
+                <div class="rf-page__legend-item">
+                  <span class="rf-page__legend-swatch" [style.background]="bar.color"></span>
+                  <strong>{{ bar.key }}</strong>
+                  <small>{{ formatValue(bar.latestValue) }}</small>
+                </div>
+              }
+            </div>
+          </section>
+        </section>
+
+        <section class="rf-page__card">
+          <h4>Learning goals</h4>
+          <ul>
+            @for (goal of activeCircuit().learningGoals; track trackByLearningGoal($index, goal)) {
+              <li>{{ goal }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,242 @@
+<section class="control-systems-page">
+  <header class="control-systems-page__hero">
+    <p class="control-systems-page__eyebrow">Phase 13 · Complete</p>
+    <h2>Control Systems Workbench</h2>
+    <p>
+      Explore deterministic closed-loop response, controller tuning, plant dynamics, and disturbance
+      rejection in a time-domain-first Angular workbench.
+    </p>
+    <p class="control-systems-page__status">Phase progress {{ phaseProgress }}%</p>
+  </header>
+
+  <section class="control-systems-page__presets" aria-label="Control system presets">
+    <button
+      *ngFor="let preset of presets"
+      type="button"
+      class="control-systems-page__preset"
+      [class.control-systems-page__preset-active]="preset.id === activePreset().id"
+      (click)="selectPreset(preset.id)"
+    >
+      <strong>{{ preset.title }}</strong>
+      <span>{{ preset.summary }}</span>
+    </button>
+  </section>
+
+  <section class="control-systems-page__workspace">
+    <div class="control-systems-page__panel">
+      <h3>Preset library</h3>
+      <p>
+        Choose a deterministic Phase 13 control scenario and inspect its authored learning goals.
+      </p>
+      <ul class="control-systems-page__learning-goals">
+        <li *ngFor="let goal of activePreset().learningGoals">{{ goal }}</li>
+      </ul>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Block diagram</h3>
+      <p>{{ rendererStatus.summary }}</p>
+      <canvas
+        #previewCanvas
+        width="620"
+        height="220"
+        aria-label="Canvas preview of the selected control-system block diagram"
+      ></canvas>
+      <ul class="control-systems-page__primitive-list">
+        <li *ngFor="let primitive of workingPreset().scene">
+          <span>{{ primitive.kind }}</span>
+          <strong>{{ primitive.label }}</strong>
+        </li>
+      </ul>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Editable parameters</h3>
+      <form class="control-systems-page__analysis-form" [formGroup]="analysisForm">
+        <label>
+          <span>Time window (ms)</span>
+          <input type="number" formControlName="durationMs" min="500" max="20000" />
+        </label>
+        <label>
+          <span>Samples</span>
+          <input type="number" formControlName="sampleCount" min="5" max="65" />
+        </label>
+      </form>
+      <div class="control-systems-page__controls">
+        <label *ngFor="let component of activePreset().components">
+          <span>{{ component.label }}</span>
+          <input
+            type="number"
+            [value]="componentValue(component.id)"
+            (input)="updateComponent(component.id, $event)"
+          />
+        </label>
+      </div>
+      <div class="control-systems-page__scenario-panel" *ngIf="presetActions().length > 0">
+        <div class="control-systems-page__scenario-header">
+          <div>
+            <h4>Preset scenarios</h4>
+            <p>
+              Apply guided control changes for the active preset, or reset to the authored baseline.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="control-systems-page__scenario-reset"
+            (click)="resetPresetValues()"
+          >
+            Reset preset
+          </button>
+        </div>
+        <div class="control-systems-page__scenario-actions">
+          <button
+            *ngFor="let action of presetActions()"
+            type="button"
+            class="control-systems-page__scenario-action"
+            (click)="applyPresetAction(action.id)"
+          >
+            <strong>{{ action.label }}</strong>
+            <span>{{ action.detail }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Response metrics</h3>
+      <ul>
+        <li *ngFor="let metric of metrics()">
+          {{ metric.label }}: {{ metric.value }} {{ metric.unit }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Waveform scope</h3>
+      <p>{{ waveformSummary() }}</p>
+      <p>Phase 13 contract: {{ activePreset().analysisFocus }}</p>
+      <svg
+        class="control-systems-page__waveform-svg"
+        [attr.viewBox]="'0 0 620 ' + waveformHeight()"
+        role="img"
+        aria-label="Control-systems waveform scope for the selected preset"
+      >
+        <rect x="0" y="0" width="620" [attr.height]="waveformHeight()" rx="16" ry="16"></rect>
+        <rect
+          *ngFor="let lane of waveformLanes()"
+          class="control-systems-page__wave-lane-row"
+          x="8"
+          [attr.y]="lane.rowTop"
+          width="604"
+          [attr.height]="lane.rowBottom - lane.rowTop"
+          rx="10"
+          ry="10"
+        ></rect>
+        <ng-container *ngFor="let line of waveformGridLines()">
+          <path class="control-systems-page__wave-grid" [attr.d]="'M8 ' + line.y + ' H612'"></path>
+          <path
+            class="control-systems-page__wave-grid control-systems-page__wave-grid--mid"
+            [attr.d]="'M112 ' + line.midY + ' H604'"
+          ></path>
+        </ng-container>
+        <ng-container *ngFor="let lane of waveformLanes()">
+          <path class="control-systems-page__wave-lane" [attr.d]="lane.path"></path>
+          <text class="control-systems-page__wave-label" x="20" [attr.y]="lane.labelY">
+            {{ lane.signalId.toUpperCase() }}={{ lane.currentLabel }}
+          </text>
+          <text
+            class="control-systems-page__wave-level control-systems-page__wave-level--high"
+            x="86"
+            [attr.y]="lane.maxY + 4"
+          >
+            {{ lane.maxLabel }}
+          </text>
+          <text
+            class="control-systems-page__wave-level control-systems-page__wave-level--low"
+            x="86"
+            [attr.y]="lane.minY + 4"
+          >
+            {{ lane.minLabel }}
+          </text>
+        </ng-container>
+      </svg>
+      <p>Final sample: {{ finalSignalValue("output") | number: "1.0-3" }} output</p>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Fixture checkpoints</h3>
+      <p>{{ checkpointSummary() }}</p>
+      <div class="control-systems-page__checkpoint-grid">
+        <article
+          *ngFor="let checkpoint of parityCheckpointCards()"
+          class="control-systems-page__checkpoint-card"
+          [class.control-systems-page__checkpoint-card--mismatch]="
+            checkpoint.mismatchedSignalCount > 0
+          "
+        >
+          <div class="control-systems-page__checkpoint-header">
+            <p>Sample {{ checkpoint.sampleIndex }}</p>
+            <strong>{{ formatValue(checkpoint.timeMs) }} ms</strong>
+          </div>
+          <ul class="control-systems-page__checkpoint-signals">
+            <li
+              *ngFor="let signalRow of checkpoint.signalRows"
+              class="control-systems-page__checkpoint-row"
+            >
+              <span>{{ signalRow.signalId }}</span>
+              <span
+                >Expected {{ signalRow.expectedLabel }} · Actual {{ signalRow.actualLabel }}</span
+              >
+              <strong>{{ signalRow.matchesFixture ? "match" : "drift" }}</strong>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="control-systems-page__panel">
+      <h3>Phase 13 contract</h3>
+      <ul class="control-systems-page__contract-list">
+        <li>
+          <span>Format</span><strong>{{ parityPack.formatVersion }}</strong>
+        </li>
+        <li>
+          <span>Domain</span><strong>{{ parityPack.domain }}</strong>
+        </li>
+        <li>
+          <span>Presets</span><strong>{{ parityPack.presets.length }}</strong>
+        </li>
+        <li>
+          <span>Fixtures</span><strong>{{ parityPack.fixtures.length }}</strong>
+        </li>
+      </ul>
+      <div class="control-systems-page__parity-actions">
+        <button
+          type="button"
+          class="control-systems-page__parity-button"
+          (click)="downloadParityPack()"
+        >
+          Download Phase 13 parity pack
+        </button>
+        <label class="control-systems-page__parity-input">
+          <span>Verify imported parity pack</span>
+          <input type="file" accept="application/json,.json" (change)="importParityPack($event)" />
+        </label>
+      </div>
+      <div
+        class="control-systems-page__parity-status"
+        [class.control-systems-page__parity-status--success]="
+          parityImportStatus().tone === 'success'
+        "
+        [class.control-systems-page__parity-status--warning]="
+          parityImportStatus().tone === 'warning'
+        "
+        [class.control-systems-page__parity-status--error]="parityImportStatus().tone === 'error'"
+      >
+        <p>{{ parityImportStatus().summary }}</p>
+        <small>{{ parityImportStatus().detail }}</small>
+      </div>
+      <pre>{{ parityPackJson }}</pre>
+    </div>
+  </section>
+</section>

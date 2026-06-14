@@ -1,0 +1,325 @@
+.semiconductor-microelectronics-page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: #f8edd8;
+  background:
+    radial-gradient(circle at top left, rgba(242, 184, 75, 0.22), transparent 34%),
+    linear-gradient(180deg, #140f0a 0%, #231912 100%);
+  min-height: 100%;
+}
+
+.semiconductor-microelectronics-page__hero,
+.semiconductor-microelectronics-page__panel,
+.semiconductor-microelectronics-page__preset {
+  background: rgba(30, 21, 15, 0.86);
+  border: 1px solid rgba(242, 184, 75, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+}
+
+.semiconductor-microelectronics-page__hero,
+.semiconductor-microelectronics-page__panel {
+  padding: 1.25rem;
+}
+
+.semiconductor-microelectronics-page__eyebrow,
+.semiconductor-microelectronics-page__status {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #f2b84b;
+}
+
+.semiconductor-microelectronics-page__presets,
+.semiconductor-microelectronics-page__workspace {
+  display: grid;
+  gap: 1rem;
+}
+
+.semiconductor-microelectronics-page__presets {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.semiconductor-microelectronics-page__preset {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.semiconductor-microelectronics-page__preset-active {
+  outline: 2px solid #f2b84b;
+  transform: translateY(-1px);
+}
+
+.semiconductor-microelectronics-page__workspace {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.semiconductor-microelectronics-page__controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.semiconductor-microelectronics-page__analysis-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.semiconductor-microelectronics-page__analysis-form label,
+.semiconductor-microelectronics-page__controls label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.semiconductor-microelectronics-page__analysis-form input,
+.semiconductor-microelectronics-page__controls input {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(242, 184, 75, 0.3);
+  background: rgba(15, 11, 8, 0.78);
+  color: inherit;
+}
+
+.semiconductor-microelectronics-page__scenario-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(242, 184, 75, 0.14);
+}
+
+.semiconductor-microelectronics-page__scenario-header,
+.semiconductor-microelectronics-page__scenario-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.semiconductor-microelectronics-page__scenario-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.semiconductor-microelectronics-page__scenario-actions {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.semiconductor-microelectronics-page__scenario-action,
+.semiconductor-microelectronics-page__scenario-reset {
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 184, 75, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+}
+
+.semiconductor-microelectronics-page__scenario-action {
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.semiconductor-microelectronics-page__learning-goals,
+.semiconductor-microelectronics-page__primitive-list,
+.semiconductor-microelectronics-page__contract-list,
+.semiconductor-microelectronics-page__checkpoint-signals,
+.semiconductor-microelectronics-page__metric-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.semiconductor-microelectronics-page__primitive-list li,
+.semiconductor-microelectronics-page__contract-list li,
+.semiconductor-microelectronics-page__checkpoint-row,
+.semiconductor-microelectronics-page__metric-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.semiconductor-microelectronics-page__contract-list li span,
+.semiconductor-microelectronics-page__primitive-list li span,
+.semiconductor-microelectronics-page__checkpoint-row span:first-child {
+  color: #f2b84b;
+}
+
+canvas,
+pre {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 14px;
+  background: rgba(10, 8, 6, 0.88);
+}
+
+.semiconductor-microelectronics-page__waveform-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: rgba(10, 8, 6, 0.88);
+  margin-top: 0.75rem;
+}
+
+.semiconductor-microelectronics-page__wave-lane-row {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(242, 184, 75, 0.08);
+}
+
+.semiconductor-microelectronics-page__wave-grid {
+  stroke: rgba(242, 184, 75, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  fill: none;
+}
+
+.semiconductor-microelectronics-page__wave-grid--mid {
+  stroke: rgba(242, 184, 75, 0.1);
+  stroke-dasharray: 2 8;
+}
+
+.semiconductor-microelectronics-page__wave-lane {
+  stroke: #f2b84b;
+  stroke-width: 2.25;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.semiconductor-microelectronics-page__wave-label,
+.semiconductor-microelectronics-page__wave-level {
+  fill: #f8edd8;
+  font-size: 11px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.semiconductor-microelectronics-page__wave-level {
+  fill: rgba(248, 237, 216, 0.7);
+}
+
+pre {
+  overflow: auto;
+  padding: 1rem;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.semiconductor-microelectronics-page__checkpoint-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.semiconductor-microelectronics-page__checkpoint-card {
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 184, 75, 0.16);
+}
+
+.semiconductor-microelectronics-page__checkpoint-card--mismatch {
+  border-color: rgba(255, 162, 102, 0.72);
+}
+
+.semiconductor-microelectronics-page__checkpoint-header,
+.semiconductor-microelectronics-page__parity-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.semiconductor-microelectronics-page__parity-button,
+.semiconductor-microelectronics-page__parity-input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 184, 75, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+}
+
+.semiconductor-microelectronics-page__parity-input input {
+  max-width: 240px;
+}
+
+.semiconductor-microelectronics-page__parity-status {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 184, 75, 0.14);
+  margin-bottom: 0.9rem;
+}
+
+.semiconductor-microelectronics-page__imported-meta,
+.semiconductor-microelectronics-page__delta-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  list-style: none;
+}
+
+.semiconductor-microelectronics-page__imported-meta li,
+.semiconductor-microelectronics-page__delta-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.semiconductor-microelectronics-page__imported-meta li span {
+  color: #f2b84b;
+}
+
+.semiconductor-microelectronics-page__imported-deltas {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.semiconductor-microelectronics-page__imported-deltas h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.semiconductor-microelectronics-page__parity-status--success {
+  border-color: rgba(119, 221, 119, 0.5);
+}
+
+.semiconductor-microelectronics-page__parity-status--warning {
+  border-color: rgba(255, 198, 109, 0.65);
+}
+
+.semiconductor-microelectronics-page__parity-status--error {
+  border-color: rgba(255, 118, 117, 0.72);
+}
+
+@media (max-width: 720px) {
+  .semiconductor-microelectronics-page {
+    padding: 1rem;
+  }
+
+  .semiconductor-microelectronics-page__scenario-header,
+  .semiconductor-microelectronics-page__checkpoint-header,
+  .semiconductor-microelectronics-page__parity-actions {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

@@ -1,0 +1,326 @@
+.battery-page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: #e5f7ff;
+}
+.battery-page__hero,
+.battery-page__panel {
+  background: linear-gradient(180deg, rgba(10, 27, 35, 0.96), rgba(6, 16, 24, 0.98));
+  border: 1px solid rgba(111, 201, 255, 0.18);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+.battery-page__hero {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+}
+.battery-page__eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #8edbff;
+}
+.battery-page__summary,
+.battery-page__panel-heading p,
+.battery-page__learning-strip li,
+.battery-page__primitive-list span,
+.battery-page__checkpoint-row span,
+.battery-page__parity-detail,
+.battery-page__parity-list {
+  color: #b9d9e6;
+}
+.battery-page__status-grid,
+.battery-page__workspace {
+  display: grid;
+  gap: 1rem;
+}
+.battery-page__status-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.battery-page__status-card,
+.battery-page__metric-grid li,
+.battery-page__contract-list li,
+.battery-page__checkpoint-card {
+  background: rgba(12, 33, 44, 0.84);
+  border: 1px solid rgba(142, 219, 255, 0.16);
+  border-radius: 1rem;
+  padding: 0.95rem;
+}
+.battery-page__workspace {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.battery-page__panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+.battery-page__panel-heading--tight {
+  margin-bottom: 0.75rem;
+}
+.battery-page__waveform-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(6, 16, 24, 0.98), rgba(10, 27, 35, 0.96));
+  border: 1px solid rgba(142, 219, 255, 0.16);
+}
+.battery-page__wave-lane-row {
+  fill: rgba(12, 33, 44, 0.84);
+  stroke: rgba(142, 219, 255, 0.08);
+}
+.battery-page__wave-grid {
+  stroke: rgba(142, 219, 255, 0.14);
+  stroke-width: 1;
+  fill: none;
+}
+.battery-page__wave-grid--mid {
+  stroke-dasharray: 4 5;
+  stroke: rgba(142, 219, 255, 0.1);
+}
+.battery-page__wave-lane {
+  fill: none;
+  stroke: #8edbff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(142, 219, 255, 0.18));
+}
+.battery-page__wave-label,
+.battery-page__wave-level {
+  font:
+    12px ui-monospace,
+    "SFMono-Regular",
+    "SF Mono",
+    Consolas,
+    monospace;
+  fill: currentColor;
+}
+.battery-page__wave-level--high,
+.battery-page__metric-grid strong,
+.battery-page__status-card strong,
+.battery-page__contract-list strong,
+.battery-page__checkpoint-row strong,
+.battery-page__checkpoint-header strong,
+.battery-page__parity-summary {
+  color: #fff2c3;
+}
+.battery-page__wave-level--low {
+  color: #8edbff;
+}
+.battery-page__preset-list,
+.battery-page__primitive-list,
+.battery-page__metric-grid,
+.battery-page__contract-list,
+.battery-page__scenario-actions,
+.battery-page__checkpoint-grid,
+.battery-page__analysis-form,
+.battery-page__component-form {
+  display: grid;
+  gap: 0.8rem;
+}
+.battery-page__preset-list,
+.battery-page__primitive-list,
+.battery-page__metric-grid,
+.battery-page__contract-list,
+.battery-page__checkpoint-signals {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.battery-page__preset-button,
+.battery-page__reset-button,
+.battery-page__parity-button,
+.battery-page__scenario-action,
+.battery-page__scenario-reset {
+  border: 1px solid rgba(142, 219, 255, 0.18);
+  background: rgba(10, 28, 36, 0.92);
+  color: inherit;
+  border-radius: 1rem;
+  padding: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    transform 0.12s ease;
+}
+.battery-page__preset-button--active,
+.battery-page__preset-button:hover,
+.battery-page__reset-button:hover,
+.battery-page__parity-button:hover,
+.battery-page__scenario-action:hover,
+.battery-page__scenario-action:focus-visible,
+.battery-page__scenario-reset:hover,
+.battery-page__scenario-reset:focus-visible,
+.battery-page__parity-input:hover {
+  border-color: #8edbff;
+  transform: translateY(-1px);
+}
+.battery-page__preset-button,
+.battery-page__scenario-action {
+  display: grid;
+  gap: 0.35rem;
+}
+.battery-page__canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  border: 1px solid rgba(142, 219, 255, 0.18);
+  background: #081217;
+  margin-bottom: 0.9rem;
+}
+.battery-page__primitive-list li,
+.battery-page__contract-list li,
+.battery-page__checkpoint-header,
+.battery-page__checkpoint-row,
+.battery-page__scenario-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+.battery-page__analysis-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+  align-items: end;
+}
+.battery-page__analysis-form label,
+.battery-page__component-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+.battery-page__component-form,
+.battery-page__scenario-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.battery-page__component-form {
+  margin-bottom: 1rem;
+}
+.battery-page__scenario-panel,
+.battery-page__checkpoint-panel,
+.battery-page__parity-export {
+  display: grid;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(142, 219, 255, 0.12);
+}
+.battery-page__scenario-action {
+  width: 100%;
+}
+.battery-page__checkpoint-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.battery-page__checkpoint-card {
+  display: grid;
+  gap: 0.75rem;
+}
+.battery-page__checkpoint-card--mismatch,
+.battery-page__parity-status--error {
+  border-color: rgba(255, 148, 148, 0.35);
+  background: rgba(56, 18, 18, 0.82);
+}
+.battery-page__checkpoint-signals {
+  display: grid;
+  gap: 0.55rem;
+}
+.battery-page__scenario-action:focus-visible,
+.battery-page__scenario-reset:focus-visible {
+  outline: none;
+}
+.battery-page__component-form div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.battery-page input {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(142, 219, 255, 0.18);
+  background: rgba(4, 14, 20, 0.98);
+  color: inherit;
+  padding: 0.65rem 0.75rem;
+}
+.battery-page__metric-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+.battery-page__metric-grid strong,
+.battery-page__status-card strong,
+.battery-page__contract-list strong,
+.battery-page__checkpoint-row strong,
+.battery-page__checkpoint-header strong {
+  font-size: 1.1rem;
+}
+.battery-page__learning-strip ul,
+.battery-page__parity-list {
+  margin: 0;
+  padding-left: 1rem;
+}
+.battery-page__parity-export {
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.battery-page__parity-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.battery-page__parity-input,
+.battery-page__parity-status {
+  border: 1px solid rgba(142, 219, 255, 0.16);
+  border-radius: 1rem;
+  background: rgba(12, 33, 44, 0.84);
+  padding: 0.95rem;
+}
+.battery-page__parity-input {
+  display: grid;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    transform 0.12s ease;
+}
+.battery-page__parity-input input {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.battery-page__parity-summary {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+.battery-page__parity-detail,
+.battery-page__parity-list {
+  margin: 0;
+}
+.battery-page__parity-status--success {
+  border-color: rgba(111, 223, 168, 0.35);
+  background: rgba(15, 47, 36, 0.92);
+}
+.battery-page__parity-status--warning {
+  border-color: rgba(255, 217, 122, 0.4);
+  background: rgba(54, 39, 10, 0.92);
+}
+@media (max-width: 960px) {
+  .battery-page__hero,
+  .battery-page__workspace,
+  .battery-page__status-grid,
+  .battery-page__analysis-form,
+  .battery-page__component-form,
+  .battery-page__scenario-actions,
+  .battery-page__checkpoint-grid,
+  .battery-page__metric-grid,
+  .battery-page__parity-actions {
+    grid-template-columns: 1fr;
+  }
+  .battery-page__scenario-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,378 @@
+.rf-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.rf-page__hero,
+.rf-page__panel,
+.rf-page__card,
+.rf-page__canvas-card,
+.rf-page__status-card {
+  border: 1px solid rgba(12, 65, 86, 0.14);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(235, 246, 249, 0.92));
+  box-shadow: 0 1.25rem 3rem rgba(10, 49, 66, 0.08);
+}
+
+.rf-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 24rem);
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.rf-page__status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-self: start;
+}
+
+.rf-page__status-card {
+  padding: 1rem;
+}
+
+.rf-page__status-card p {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #56717c;
+}
+
+.rf-page__status-card strong {
+  color: #092d3a;
+  font-size: 1rem;
+}
+
+.rf-page__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0d677c;
+}
+
+.rf-page__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2vw + 1rem, 2.8rem);
+  color: #092d3a;
+}
+
+.rf-page__summary {
+  max-width: 60ch;
+  margin: 0.75rem 0 0;
+  color: #365766;
+}
+
+.rf-page__layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.rf-page__panel {
+  padding: 1rem;
+}
+
+.rf-page__panel-summary {
+  margin: 0 0 1rem;
+  color: #4d6975;
+}
+
+.rf-page__analysis-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(227, 242, 248, 0.92));
+  border: 1px solid rgba(13, 103, 124, 0.14);
+}
+
+.rf-page__analysis-copy p {
+  margin: 0.35rem 0 0;
+  color: #516c78;
+}
+
+.rf-page__analysis-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rf-page__analysis-form label {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.86);
+  color: #244555;
+}
+
+.rf-page__analysis-form span {
+  font-size: 0.82rem;
+  color: #4d6875;
+}
+
+.rf-page__analysis-form input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(13, 103, 124, 0.2);
+  background: rgba(255, 255, 255, 0.98);
+  color: #123848;
+  font: inherit;
+}
+
+.rf-page__preset-list,
+.rf-page__grid,
+.rf-page__card ul,
+.rf-page__primitive-summary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rf-page__preset-button {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(13, 103, 124, 0.14);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.9);
+  text-align: left;
+  color: #143847;
+  cursor: pointer;
+}
+
+.rf-page__preset-button--active {
+  border-color: rgba(13, 103, 124, 0.45);
+  background: linear-gradient(135deg, rgba(13, 103, 124, 0.12), rgba(255, 255, 255, 0.98));
+  box-shadow: inset 0 0 0 1px rgba(13, 103, 124, 0.12);
+}
+
+.rf-page__preset-button small {
+  color: #5d7480;
+  text-transform: capitalize;
+}
+
+.rf-page__preset-header p {
+  margin: 0.4rem 0 0;
+  color: #496572;
+}
+
+.rf-page__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.rf-page__canvas-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.rf-page__canvas-copy p {
+  margin: 0.4rem 0 0;
+  color: #496572;
+}
+
+.rf-page__canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #09131f, #0d2132);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+}
+
+.rf-page__primitive-summary {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.rf-page__primitive-summary li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.82);
+  color: #244555;
+}
+
+.rf-page__primitive-summary span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #58707d;
+}
+
+.rf-page__card {
+  padding: 1rem;
+}
+
+.rf-page__card--editor {
+  grid-column: span 2;
+}
+
+.rf-page__card h4,
+.rf-page__panel h3,
+.rf-page__preset-header h3 {
+  margin: 0 0 0.75rem;
+  color: #092d3a;
+}
+
+.rf-page__card-summary {
+  margin: 0 0 0.9rem;
+  color: #57717d;
+}
+
+.rf-page__card ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.rf-page__card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.82);
+  color: #244555;
+  align-items: flex-start;
+}
+
+.rf-page__card code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+}
+
+.rf-page__component-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rf-page__component-field {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.84);
+  color: #244555;
+}
+
+.rf-page__component-field span {
+  font-size: 0.85rem;
+  color: #4d6875;
+}
+
+.rf-page__component-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.rf-page__component-input-row input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(13, 103, 124, 0.2);
+  background: rgba(255, 255, 255, 0.98);
+  color: #123848;
+  font: inherit;
+}
+
+.rf-page__component-input-row strong {
+  font-size: 0.82rem;
+  color: #57717d;
+}
+
+.rf-page__scenario-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(13, 103, 124, 0.12);
+}
+
+.rf-page__scenario-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.rf-page__scenario-header h5,
+.rf-page__scenario-header p {
+  margin: 0;
+}
+
+.rf-page__scenario-header p {
+  margin-top: 0.35rem;
+  color: #4d6875;
+}
+
+.rf-page__scenario-reset,
+.rf-page__scenario-action {
+  border: 1px solid rgba(13, 103, 124, 0.18);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #143847;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rf-page__scenario-reset {
+  padding: 0.65rem 0.9rem;
+  white-space: nowrap;
+}
+
+.rf-page__scenario-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.rf-page__scenario-action {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 0.95rem;
+  text-align: left;
+}
+
+.rf-page__scenario-action span {
+  font-size: 0.84rem;
+  color: #55707c;
+}
+
+@media (max-width: 960px) {
+  .rf-page__hero,
+  .rf-page__status-grid,
+  .rf-page__layout,
+  .rf-page__grid,
+  .rf-page__analysis-form,
+  .rf-page__scenario-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-page__scenario-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rf-page__card--editor {
+    grid-column: span 1;
+  }
+
+  .rf-page__component-form {
+    grid-template-columns: 1fr;
+  }
+}

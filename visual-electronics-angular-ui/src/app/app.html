@@ -1,0 +1,86 @@
+<div class="app-shell">
+  <header class="app-shell__header">
+    <div class="app-shell__copy">
+      <p class="app-shell__eyebrow">Visual Electronics</p>
+      <h1 class="app-shell__title">Interactive electronics workbenches</h1>
+      <p class="app-shell__summary">
+        Switch between the analog, digital, mixed-signal, RF, power-electronics, battery-management,
+        control-systems, semiconductor-microelectronics, optoelectronics-photonics, and PCB-design
+        workbenches from the shared Angular workspace.
+      </p>
+    </div>
+
+    <nav class="app-shell__nav" aria-label="Workbench navigation">
+      <a
+        routerLink="/analog-electronics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Analog workbench
+      </a>
+      <a
+        routerLink="/digital-electronics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Digital workbench
+      </a>
+      <a
+        routerLink="/mixed-signal-electronics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Mixed-signal workbench
+      </a>
+      <a
+        routerLink="/rf-microwave"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        RF workbench
+      </a>
+      <a
+        routerLink="/power-electronics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Power workbench
+      </a>
+      <a
+        routerLink="/battery-management"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Battery management workbench
+      </a>
+      <a
+        routerLink="/control-systems"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Control systems workbench
+      </a>
+      <a
+        routerLink="/semiconductor-microelectronics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Semiconductor microelectronics workbench
+      </a>
+      <a
+        routerLink="/optoelectronics-photonics"
+        routerLinkActive="app-shell__link-active"
+        class="app-shell__link"
+      >
+        Optoelectronics and photonics workbench
+      </a>
+      <a routerLink="/pcb-design" routerLinkActive="app-shell__link-active" class="app-shell__link">
+        PCB design workbench
+      </a>
+    </nav>
+  </header>
+
+  <main class="app-shell__content">
+    <router-outlet />
+  </main>
+</div>

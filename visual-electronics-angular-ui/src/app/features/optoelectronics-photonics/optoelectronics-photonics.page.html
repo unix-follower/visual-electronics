@@ -1,0 +1,333 @@
+<section class="optoelectronics-photonics-page">
+  <header class="optoelectronics-photonics-page__hero">
+    <p class="optoelectronics-photonics-page__eyebrow">Phase 17 · In Progress</p>
+    <h2>Optoelectronics &amp; Photonics Workbench</h2>
+    <p>
+      Explore deterministic LED, photodiode, laser-driver, and optical-link scenarios in the first
+      Angular shell for Phase 17.
+    </p>
+    <p class="optoelectronics-photonics-page__status">Phase progress {{ phaseProgress }}%</p>
+  </header>
+
+  <section
+    class="optoelectronics-photonics-page__presets"
+    aria-label="Optoelectronics photonics presets"
+  >
+    @for (preset of presets; track preset.id) {
+      <button
+        type="button"
+        class="optoelectronics-photonics-page__preset"
+        [class.optoelectronics-photonics-page__preset-active]="preset.id === activePreset().id"
+        (click)="selectPreset(preset.id)"
+      >
+        <strong>{{ preset.title }}</strong>
+        <span>{{ preset.summary }}</span>
+      </button>
+    }
+  </section>
+
+  <section class="optoelectronics-photonics-page__workspace">
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Preset library</h3>
+      <p>
+        Choose a deterministic Phase 17 optoelectronics scenario and inspect its authored learning
+        goals.
+      </p>
+      <ul class="optoelectronics-photonics-page__learning-goals">
+        @for (goal of activePreset().learningGoals; track $index) {
+          <li>{{ goal }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Optical schematic</h3>
+      <p>{{ rendererStatus.summary }}</p>
+      <canvas
+        #previewCanvas
+        width="620"
+        height="220"
+        aria-label="Canvas preview of the selected optoelectronics photonics diagram"
+      ></canvas>
+      <ul class="optoelectronics-photonics-page__primitive-list">
+        @for (primitive of workingPreset().scene; track primitive.id) {
+          <li>
+            <span>{{ primitive.kind }}</span>
+            <strong>{{ primitive.label }}</strong>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Editable parameters</h3>
+      <form class="optoelectronics-photonics-page__analysis-form" [formGroup]="analysisForm">
+        <label>
+          <span>Time window (ms)</span>
+          <input type="number" formControlName="durationMs" min="500" max="20000" />
+        </label>
+        <label>
+          <span>Samples</span>
+          <input type="number" formControlName="sampleCount" min="5" max="65" />
+        </label>
+      </form>
+      <div class="optoelectronics-photonics-page__controls">
+        @for (component of activePreset().components; track component.id) {
+          <label>
+            <span>{{ component.label }}</span>
+            <input
+              type="number"
+              [value]="componentValue(component.id)"
+              (input)="updateComponent(component.id, $event)"
+            />
+          </label>
+        }
+      </div>
+      @if (presetActions().length > 0) {
+        <div class="optoelectronics-photonics-page__scenario-panel">
+          <div class="optoelectronics-photonics-page__scenario-header">
+            <div>
+              <h4>Preset scenarios</h4>
+              <p>
+                Apply guided optoelectronic changes for the active preset, or reset to the authored
+                baseline.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="optoelectronics-photonics-page__scenario-reset"
+              (click)="resetPresetValues()"
+            >
+              Reset preset
+            </button>
+          </div>
+          <div class="optoelectronics-photonics-page__scenario-actions">
+            @for (action of presetActions(); track action.id) {
+              <button
+                type="button"
+                class="optoelectronics-photonics-page__scenario-action"
+                (click)="applyPresetAction(action.id)"
+              >
+                <strong>{{ action.label }}</strong>
+                <span>{{ action.detail }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Derived metrics</h3>
+      <ul class="optoelectronics-photonics-page__metric-list">
+        @for (metric of metrics(); track metric.label) {
+          <li>{{ metric.label }}: {{ metric.value }} {{ metric.unit }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Optical transient viewer</h3>
+      <p>{{ waveformSummary() }}</p>
+      <p>Phase 17 contract: {{ activePreset().analysisFocus }}</p>
+      <svg
+        class="optoelectronics-photonics-page__waveform-svg"
+        [attr.viewBox]="'0 0 620 ' + waveformHeight()"
+        role="img"
+        aria-label="Optoelectronics waveform viewer for the selected preset"
+      >
+        <rect x="0" y="0" width="620" [attr.height]="waveformHeight()" rx="16" ry="16"></rect>
+        @for (lane of waveformLanes(); track lane.signalId) {
+          <rect
+            class="optoelectronics-photonics-page__wave-lane-row"
+            x="8"
+            [attr.y]="lane.rowTop"
+            width="604"
+            [attr.height]="lane.rowBottom - lane.rowTop"
+            rx="10"
+            ry="10"
+          ></rect>
+        }
+        @for (line of waveformGridLines(); track line.id) {
+          <path
+            class="optoelectronics-photonics-page__wave-grid"
+            [attr.d]="'M8 ' + line.y + ' H612'"
+          ></path>
+          <path
+            class="optoelectronics-photonics-page__wave-grid optoelectronics-photonics-page__wave-grid--mid"
+            [attr.d]="'M112 ' + line.midY + ' H604'"
+          ></path>
+        }
+        @for (lane of waveformLanes(); track lane.signalId) {
+          <path class="optoelectronics-photonics-page__wave-lane" [attr.d]="lane.path"></path>
+          <text class="optoelectronics-photonics-page__wave-label" x="20" [attr.y]="lane.labelY">
+            {{ lane.signalId.toUpperCase() }}={{ lane.currentLabel }}
+          </text>
+          <text
+            class="optoelectronics-photonics-page__wave-level optoelectronics-photonics-page__wave-level--high"
+            x="86"
+            [attr.y]="lane.maxY + 4"
+          >
+            {{ lane.maxLabel }}
+          </text>
+          <text
+            class="optoelectronics-photonics-page__wave-level optoelectronics-photonics-page__wave-level--low"
+            x="86"
+            [attr.y]="lane.minY + 4"
+          >
+            {{ lane.minLabel }}
+          </text>
+        }
+      </svg>
+      <p>Final primary lane: {{ finalSignalSummary() }}</p>
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Fixture checkpoints</h3>
+      <p>{{ checkpointSummary() }}</p>
+      <div class="optoelectronics-photonics-page__checkpoint-grid">
+        @for (checkpoint of parityCheckpointCards(); track checkpoint.id) {
+          <article
+            class="optoelectronics-photonics-page__checkpoint-card"
+            [class.optoelectronics-photonics-page__checkpoint-card--mismatch]="
+              checkpoint.mismatchedSignalCount > 0
+            "
+          >
+            <div class="optoelectronics-photonics-page__checkpoint-header">
+              <p>Sample {{ checkpoint.sampleIndex }}</p>
+              <strong>{{ formatValue(checkpoint.timeMs) }} ms</strong>
+            </div>
+            <ul class="optoelectronics-photonics-page__checkpoint-signals">
+              @for (signalRow of checkpoint.signalRows; track signalRow.id) {
+                <li class="optoelectronics-photonics-page__checkpoint-row">
+                  <span>{{ signalRow.signalId }}</span>
+                  <span
+                    >Expected {{ signalRow.expectedLabel }} · Actual
+                    {{ signalRow.actualLabel }}</span
+                  >
+                  <strong>{{ signalRow.matchesFixture ? "match" : "drift" }}</strong>
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="optoelectronics-photonics-page__panel">
+      <h3>Phase 17 contract</h3>
+      <ul class="optoelectronics-photonics-page__contract-list">
+        <li>
+          <span>Format</span><strong>{{ parityPack.formatVersion }}</strong>
+        </li>
+        <li>
+          <span>Domain</span><strong>{{ parityPack.domain }}</strong>
+        </li>
+        <li>
+          <span>Presets</span><strong>{{ parityPack.presets.length }}</strong>
+        </li>
+        <li>
+          <span>Fixtures</span><strong>{{ parityPack.fixtures.length }}</strong>
+        </li>
+      </ul>
+      <div class="optoelectronics-photonics-page__parity-actions">
+        <button
+          type="button"
+          class="optoelectronics-photonics-page__parity-button"
+          (click)="downloadParityPack()"
+        >
+          Download Phase 17 parity pack
+        </button>
+        <label class="optoelectronics-photonics-page__parity-input">
+          <span>Verify imported parity pack</span>
+          <input type="file" accept="application/json,.json" (change)="importParityPack($event)" />
+        </label>
+      </div>
+      <div
+        class="optoelectronics-photonics-page__parity-status"
+        [class.optoelectronics-photonics-page__parity-status--success]="
+          parityImportStatus().tone === 'success'
+        "
+        [class.optoelectronics-photonics-page__parity-status--warning]="
+          parityImportStatus().tone === 'warning'
+        "
+        [class.optoelectronics-photonics-page__parity-status--error]="
+          parityImportStatus().tone === 'error'
+        "
+      >
+        <p>{{ parityImportStatus().summary }}</p>
+        <small>{{ parityImportStatus().detail }}</small>
+        @if (parityImportStatus().importedFormatVersion) {
+          <ul class="optoelectronics-photonics-page__imported-meta">
+            <li>
+              <span>Imported format</span>
+              <strong>{{ parityImportStatus().importedFormatVersion }}</strong>
+            </li>
+            <li>
+              <span>Imported presets</span>
+              <strong>{{ parityImportStatus().importedPresetCount }}</strong>
+            </li>
+            <li>
+              <span>Imported fixtures</span>
+              <strong>{{ parityImportStatus().importedFixtureCount }}</strong>
+            </li>
+            <li>
+              <span>Generated at</span>
+              <strong>{{ parityImportStatus().importedGeneratedAt }}</strong>
+            </li>
+          </ul>
+        }
+        @if (
+          parityImportStatus().missingPresetIds.length > 0 ||
+          parityImportStatus().extraPresetIds.length > 0 ||
+          parityImportStatus().missingFixtureIds.length > 0 ||
+          parityImportStatus().extraFixtureIds.length > 0
+        ) {
+          <div class="optoelectronics-photonics-page__imported-deltas">
+            @if (parityImportStatus().missingPresetIds.length > 0) {
+              <div>
+                <h4>Missing presets</h4>
+                <ul class="optoelectronics-photonics-page__delta-list">
+                  @for (presetId of parityImportStatus().missingPresetIds; track presetId) {
+                    <li>{{ presetId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().extraPresetIds.length > 0) {
+              <div>
+                <h4>Extra presets</h4>
+                <ul class="optoelectronics-photonics-page__delta-list">
+                  @for (presetId of parityImportStatus().extraPresetIds; track presetId) {
+                    <li>{{ presetId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().missingFixtureIds.length > 0) {
+              <div>
+                <h4>Missing fixtures</h4>
+                <ul class="optoelectronics-photonics-page__delta-list">
+                  @for (fixtureId of parityImportStatus().missingFixtureIds; track fixtureId) {
+                    <li>{{ fixtureId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (parityImportStatus().extraFixtureIds.length > 0) {
+              <div>
+                <h4>Extra fixtures</h4>
+                <ul class="optoelectronics-photonics-page__delta-list">
+                  @for (fixtureId of parityImportStatus().extraFixtureIds; track fixtureId) {
+                    <li>{{ fixtureId }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <pre>{{ parityPackJson }}</pre>
+    </div>
+  </section>
+</section>

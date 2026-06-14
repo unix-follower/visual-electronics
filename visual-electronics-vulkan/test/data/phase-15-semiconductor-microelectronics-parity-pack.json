@@ -1,0 +1,653 @@
+{
+  "formatVersion": "phase-15-semiconductor-microelectronics-v1",
+  "domain": "semiconductor-microelectronics",
+  "generatedAt": "2026-06-06T00:00:00.000Z",
+  "presets": [
+    {
+      "id": "silicon-diode-forward-bias",
+      "title": "Silicon Diode Forward Bias",
+      "summary": "Inspect how a junction knee and series resistance shape a simple diode conduction curve.",
+      "usageFrequency": "daily",
+      "analysisFocus": "device-curves",
+      "components": [
+        {
+          "id": "sourceVoltage",
+          "label": "Source",
+          "kind": "voltage",
+          "value": 0.92,
+          "unit": "V"
+        },
+        {
+          "id": "seriesResistance",
+          "label": "Series resistor",
+          "kind": "resistance",
+          "value": 0.33,
+          "unit": "kOhm"
+        },
+        {
+          "id": "junctionDrop",
+          "label": "Junction knee",
+          "kind": "voltage",
+          "value": 0.62,
+          "unit": "V"
+        },
+        {
+          "id": "thermalSlope",
+          "label": "Thermal slope",
+          "kind": "voltage",
+          "value": 26,
+          "unit": "mV"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Source bias 0.92 V",
+          "componentId": "sourceVoltage"
+        },
+        {
+          "id": "load",
+          "kind": "load",
+          "x": 178,
+          "y": 92,
+          "label": "Series resistor 0.33 kOhm",
+          "componentId": "seriesResistance"
+        },
+        {
+          "id": "device",
+          "kind": "device",
+          "x": 338,
+          "y": 92,
+          "label": "Junction knee 0.62 V",
+          "componentId": "junctionDrop"
+        },
+        {
+          "id": "probe",
+          "kind": "probe",
+          "x": 492,
+          "y": 92,
+          "label": "Thermal slope 26.0 mV",
+          "componentId": "thermalSlope"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "A diode stays near its knee until source headroom and series resistance allow current to rise."
+        }
+      ],
+      "learningGoals": [
+        "Correlate source voltage headroom with the onset of forward conduction.",
+        "See how series resistance trades higher current for lower junction stress.",
+        "Use the curve viewer to compare current, power, and conduction ratio at each checkpoint."
+      ],
+      "waveform": {
+        "type": "diode-curve",
+        "signalOrder": [
+          "voltage",
+          "current",
+          "power",
+          "conduction"
+        ],
+        "sampleRateHz": 18
+      }
+    },
+    {
+      "id": "bjt-bias-network",
+      "title": "BJT Bias Network",
+      "summary": "Bias a common-emitter stage and inspect emitter lift, collector current, and headroom.",
+      "usageFrequency": "daily",
+      "analysisFocus": "biasing",
+      "components": [
+        {
+          "id": "sourceVoltage",
+          "label": "Vcc",
+          "kind": "voltage",
+          "value": 12,
+          "unit": "V"
+        },
+        {
+          "id": "baseBias",
+          "label": "Base bias",
+          "kind": "voltage",
+          "value": 2.1,
+          "unit": "V"
+        },
+        {
+          "id": "beta",
+          "label": "Beta",
+          "kind": "ratio",
+          "value": 120,
+          "unit": "ratio"
+        },
+        {
+          "id": "collectorResistance",
+          "label": "Collector resistor",
+          "kind": "resistance",
+          "value": 2.2,
+          "unit": "kOhm"
+        },
+        {
+          "id": "emitterResistance",
+          "label": "Emitter resistor",
+          "kind": "resistance",
+          "value": 0.82,
+          "unit": "kOhm"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Supply 12.0 V",
+          "componentId": "sourceVoltage"
+        },
+        {
+          "id": "probe-base",
+          "kind": "probe",
+          "x": 178,
+          "y": 92,
+          "label": "Base bias 2.10 V",
+          "componentId": "baseBias"
+        },
+        {
+          "id": "device",
+          "kind": "device",
+          "x": 338,
+          "y": 92,
+          "label": "Beta 120.0",
+          "componentId": "beta"
+        },
+        {
+          "id": "load",
+          "kind": "load",
+          "x": 492,
+          "y": 92,
+          "label": "Collector resistor 2.20 kOhm",
+          "componentId": "collectorResistance"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "Bias networks hold a transistor in its linear region only when collector headroom stays available."
+        }
+      ],
+      "learningGoals": [
+        "Observe how base-bias changes move the emitter operating point.",
+        "Compare collector voltage against resistor sizing to detect saturation risk.",
+        "Use the gain proxy to see how emitter degeneration stabilizes the stage."
+      ],
+      "waveform": {
+        "type": "bjt-bias",
+        "signalOrder": [
+          "base",
+          "emitter",
+          "collector",
+          "collectorCurrent"
+        ],
+        "sampleRateHz": 20
+      }
+    },
+    {
+      "id": "mosfet-gate-drive-cell",
+      "title": "MOSFET Gate-Drive Cell",
+      "summary": "Track how gate-drive margin determines channel utilization and switching loss.",
+      "usageFrequency": "weekly",
+      "analysisFocus": "switching",
+      "components": [
+        {
+          "id": "busVoltage",
+          "label": "Bus voltage",
+          "kind": "voltage",
+          "value": 24,
+          "unit": "V"
+        },
+        {
+          "id": "gateDrive",
+          "label": "Gate drive",
+          "kind": "voltage",
+          "value": 9,
+          "unit": "V"
+        },
+        {
+          "id": "threshold",
+          "label": "Threshold",
+          "kind": "voltage",
+          "value": 3.1,
+          "unit": "V"
+        },
+        {
+          "id": "loadCurrent",
+          "label": "Load current",
+          "kind": "current",
+          "value": 4.2,
+          "unit": "A"
+        },
+        {
+          "id": "rdsOn",
+          "label": "Rds(on)",
+          "kind": "resistance",
+          "value": 0.045,
+          "unit": "Ohm"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Drain supply 24.0 V",
+          "componentId": "busVoltage"
+        },
+        {
+          "id": "probe-gate",
+          "kind": "probe",
+          "x": 178,
+          "y": 92,
+          "label": "Gate drive 9.00 V",
+          "componentId": "gateDrive"
+        },
+        {
+          "id": "device",
+          "kind": "device",
+          "x": 338,
+          "y": 92,
+          "label": "Threshold 3.10 V",
+          "componentId": "threshold"
+        },
+        {
+          "id": "load",
+          "kind": "load",
+          "x": 492,
+          "y": 92,
+          "label": "Rds(on) 0.04 Ohm",
+          "componentId": "rdsOn"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "Gate margin, load current, and on-resistance together set the conduction-loss floor."
+        }
+      ],
+      "learningGoals": [
+        "Watch channel utilization improve as gate overdrive rises above threshold.",
+        "Compare conduction loss against bus power to estimate switching efficiency.",
+        "Use the load-current lane to see how gate-drive headroom changes transient settling."
+      ],
+      "waveform": {
+        "type": "mosfet-switch",
+        "signalOrder": [
+          "gate",
+          "drainCurrent",
+          "loss",
+          "margin"
+        ],
+        "sampleRateHz": 22
+      }
+    },
+    {
+      "id": "common-emitter-amplifier",
+      "title": "Common-Emitter Amplifier",
+      "summary": "Inspect small-signal gain, collector bias, and output swing in a microelectronics gain stage.",
+      "usageFrequency": "weekly",
+      "analysisFocus": "gain-stages",
+      "components": [
+        {
+          "id": "sourceVoltage",
+          "label": "Vcc",
+          "kind": "voltage",
+          "value": 9,
+          "unit": "V"
+        },
+        {
+          "id": "inputAmplitude",
+          "label": "Input amplitude",
+          "kind": "voltage",
+          "value": 0.09,
+          "unit": "V"
+        },
+        {
+          "id": "transconductance",
+          "label": "gm",
+          "kind": "transconductance",
+          "value": 36,
+          "unit": "mS"
+        },
+        {
+          "id": "collectorResistance",
+          "label": "Collector resistor",
+          "kind": "resistance",
+          "value": 3.3,
+          "unit": "kOhm"
+        },
+        {
+          "id": "quiescentCurrent",
+          "label": "Quiescent current",
+          "kind": "current",
+          "value": 1.5,
+          "unit": "mA"
+        },
+        {
+          "id": "couplingCap",
+          "label": "Coupling cap",
+          "kind": "capacitance",
+          "value": 0.68,
+          "unit": "uF"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Supply 9.0 V",
+          "componentId": "sourceVoltage"
+        },
+        {
+          "id": "probe-input",
+          "kind": "probe",
+          "x": 178,
+          "y": 92,
+          "label": "Input amplitude 0.09 V",
+          "componentId": "inputAmplitude"
+        },
+        {
+          "id": "device",
+          "kind": "device",
+          "x": 338,
+          "y": 92,
+          "label": "gm 36.0 mS",
+          "componentId": "transconductance"
+        },
+        {
+          "id": "load",
+          "kind": "load",
+          "x": 492,
+          "y": 92,
+          "label": "Collector resistor 3.30 kOhm",
+          "componentId": "collectorResistance"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "A gain stage needs both transconductance and collector headroom to deliver usable swing."
+        }
+      ],
+      "learningGoals": [
+        "Compare transconductance and collector resistance to estimate gain magnitude.",
+        "Use collector bias and quiescent current to judge available swing.",
+        "Inspect how coupling capacitance shifts the bandwidth proxy without changing bias."
+      ],
+      "waveform": {
+        "type": "common-emitter",
+        "signalOrder": [
+          "input",
+          "output",
+          "collector",
+          "gain"
+        ],
+        "sampleRateHz": 30
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "presetId": "silicon-diode-forward-bias",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Forward Current",
+          "value": 0.909,
+          "unit": "mA"
+        },
+        {
+          "label": "Junction Power",
+          "value": 0.836,
+          "unit": "mW"
+        },
+        {
+          "label": "Dynamic Resistance",
+          "value": 28.6,
+          "unit": "Ohm"
+        },
+        {
+          "label": "Conduction Ratio",
+          "value": 32.609,
+          "unit": "%"
+        },
+        {
+          "label": "Voltage Headroom",
+          "value": 300,
+          "unit": "mV"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "voltage": 0,
+            "current": 0,
+            "power": 0,
+            "conduction": 0
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "voltage": 0.46,
+            "current": 0,
+            "power": 0,
+            "conduction": 0
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "voltage": 0.92,
+            "current": 0.909,
+            "power": 0.836,
+            "conduction": 99.99
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "bjt-bias-network",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Emitter Bias",
+          "value": 1.42,
+          "unit": "V"
+        },
+        {
+          "label": "Collector Current",
+          "value": 1.717,
+          "unit": "mA"
+        },
+        {
+          "label": "Collector Voltage",
+          "value": 8.222,
+          "unit": "V"
+        },
+        {
+          "label": "Stage Gain",
+          "value": 2.683,
+          "unit": "V/V"
+        },
+        {
+          "label": "Headroom",
+          "value": 68.517,
+          "unit": "%"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "base": 1.638,
+            "emitter": 0.958,
+            "collector": 9.584,
+            "collectorCurrent": 1.098
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "base": 2.1,
+            "emitter": 1.42,
+            "collector": 8.304,
+            "collectorCurrent": 1.68
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "base": 1.638,
+            "emitter": 0.958,
+            "collector": 9.43,
+            "collectorCurrent": 1.168
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "mosfet-gate-drive-cell",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Gate Margin",
+          "value": 5.9,
+          "unit": "V"
+        },
+        {
+          "label": "Drain Drop",
+          "value": 0.189,
+          "unit": "V"
+        },
+        {
+          "label": "Conduction Loss",
+          "value": 0.794,
+          "unit": "W"
+        },
+        {
+          "label": "Channel Utilization",
+          "value": 65.556,
+          "unit": "%"
+        },
+        {
+          "label": "Efficiency",
+          "value": 99.213,
+          "unit": "%"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "gate": 0,
+            "drainCurrent": 0,
+            "loss": 0,
+            "margin": 0
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "gate": 5.625,
+            "drainCurrent": 3.138,
+            "loss": 0.443,
+            "margin": 2.525
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "gate": 9,
+            "drainCurrent": 4.018,
+            "loss": 0.726,
+            "margin": 5.9
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "common-emitter-amplifier",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Gain Magnitude",
+          "value": 118.8,
+          "unit": "V/V"
+        },
+        {
+          "label": "Output Swing",
+          "value": 10.692,
+          "unit": "V"
+        },
+        {
+          "label": "Collector Bias",
+          "value": 4.05,
+          "unit": "V"
+        },
+        {
+          "label": "Bandwidth Proxy",
+          "value": 80.214,
+          "unit": "kHz"
+        },
+        {
+          "label": "Linearity",
+          "value": 2.232,
+          "unit": "%"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "input": 0,
+            "output": 0,
+            "collector": 4.05,
+            "gain": 118.8
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "input": 0,
+            "output": 0,
+            "collector": 4.05,
+            "gain": 118.8
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "input": 0,
+            "output": 0,
+            "collector": 4.05,
+            "gain": 118.8
+          }
+        }
+      ]
+    }
+  ]
+}

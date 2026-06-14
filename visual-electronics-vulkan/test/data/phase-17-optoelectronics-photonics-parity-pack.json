@@ -1,0 +1,646 @@
+{
+  "formatVersion": "phase-17-optoelectronics-photonics-v1",
+  "domain": "optoelectronics-photonics",
+  "generatedAt": "2026-06-06T00:00:00.000Z",
+  "presets": [
+    {
+      "id": "led-forward-efficiency",
+      "title": "LED Forward Efficiency",
+      "summary": "Compare electrical drive conditions against optical output and thermal load in a visible LED emitter.",
+      "usageFrequency": "daily",
+      "analysisFocus": "emitters",
+      "components": [
+        {
+          "id": "sourceVoltage",
+          "label": "Source",
+          "kind": "voltage",
+          "value": 3.3,
+          "unit": "V"
+        },
+        {
+          "id": "driveCurrent",
+          "label": "Drive current",
+          "kind": "current",
+          "value": 18,
+          "unit": "mA"
+        },
+        {
+          "id": "luminousEfficiency",
+          "label": "Luminous efficiency",
+          "kind": "efficiency",
+          "value": 42,
+          "unit": "%"
+        },
+        {
+          "id": "junctionDrop",
+          "label": "Junction drop",
+          "kind": "voltage",
+          "value": 2.1,
+          "unit": "V"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Source 3.30 V",
+          "componentId": "sourceVoltage"
+        },
+        {
+          "id": "driver",
+          "kind": "driver",
+          "x": 178,
+          "y": 92,
+          "label": "Drive current 18.0 mA",
+          "componentId": "driveCurrent"
+        },
+        {
+          "id": "emitter",
+          "kind": "emitter",
+          "x": 338,
+          "y": 92,
+          "label": "Luminous efficiency 42.0 %",
+          "componentId": "luminousEfficiency"
+        },
+        {
+          "id": "probe",
+          "kind": "probe",
+          "x": 492,
+          "y": 92,
+          "label": "Junction drop 2.10 V",
+          "componentId": "junctionDrop"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "Emitter efficiency improves useful optical power only when electrical overhead stays under control."
+        }
+      ],
+      "learningGoals": [
+        "Correlate LED drive current with optical output and wasted heat.",
+        "Use junction headroom to identify when emitter bias starts to waste power.",
+        "Compare output, thermal load, and wall-plug efficiency on the same waveform view."
+      ],
+      "waveform": {
+        "type": "led-output",
+        "signalOrder": [
+          "current",
+          "opticalPower",
+          "thermalLoad",
+          "efficiency"
+        ],
+        "sampleRateHz": 18
+      }
+    },
+    {
+      "id": "photodiode-tia-sensing",
+      "title": "Photodiode TIA Sensing",
+      "summary": "Inspect how responsivity and transimpedance convert incident light into a measurable output voltage.",
+      "usageFrequency": "daily",
+      "analysisFocus": "sensing",
+      "components": [
+        {
+          "id": "reverseBias",
+          "label": "Reverse bias",
+          "kind": "voltage",
+          "value": 5,
+          "unit": "V"
+        },
+        {
+          "id": "opticalPowerMw",
+          "label": "Optical power",
+          "kind": "power",
+          "value": 1.6,
+          "unit": "mW"
+        },
+        {
+          "id": "responsivity",
+          "label": "Responsivity",
+          "kind": "responsivity",
+          "value": 0.58,
+          "unit": "A/W"
+        },
+        {
+          "id": "transimpedance",
+          "label": "TIA gain",
+          "kind": "resistance",
+          "value": 3.9,
+          "unit": "kOhm"
+        },
+        {
+          "id": "darkCurrent",
+          "label": "Dark current",
+          "kind": "current",
+          "value": 0.03,
+          "unit": "mA"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Reverse bias 5.00 V",
+          "componentId": "reverseBias"
+        },
+        {
+          "id": "link",
+          "kind": "link",
+          "x": 178,
+          "y": 92,
+          "label": "Optical power 1.60 mW",
+          "componentId": "opticalPowerMw"
+        },
+        {
+          "id": "sensor",
+          "kind": "sensor",
+          "x": 338,
+          "y": 92,
+          "label": "Responsivity 0.58 A/W",
+          "componentId": "responsivity"
+        },
+        {
+          "id": "driver",
+          "kind": "driver",
+          "x": 492,
+          "y": 92,
+          "label": "TIA gain 3.90 kOhm",
+          "componentId": "transimpedance"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "A photodiode chain must balance gain, optical power, and dark current to preserve margin."
+        }
+      ],
+      "learningGoals": [
+        "See how optical power and responsivity set photocurrent before the TIA stage.",
+        "Compare output voltage against reverse-bias margin to judge sensing headroom.",
+        "Use the waveform checkpoints to inspect the balance between signal and dark current."
+      ],
+      "waveform": {
+        "type": "photodiode-sense",
+        "signalOrder": [
+          "opticalPower",
+          "photoCurrent",
+          "outputVoltage",
+          "noiseMargin"
+        ],
+        "sampleRateHz": 20
+      }
+    },
+    {
+      "id": "laser-diode-driver-margin",
+      "title": "Laser Diode Driver Margin",
+      "summary": "Track laser-bias margin, optical output, and modulation swing around threshold current.",
+      "usageFrequency": "weekly",
+      "analysisFocus": "laser-drive",
+      "components": [
+        {
+          "id": "supplyVoltage",
+          "label": "Supply",
+          "kind": "voltage",
+          "value": 5,
+          "unit": "V"
+        },
+        {
+          "id": "biasCurrent",
+          "label": "Bias current",
+          "kind": "current",
+          "value": 32,
+          "unit": "mA"
+        },
+        {
+          "id": "thresholdCurrent",
+          "label": "Threshold current",
+          "kind": "current",
+          "value": 18,
+          "unit": "mA"
+        },
+        {
+          "id": "slopeEfficiency",
+          "label": "Slope efficiency",
+          "kind": "ratio",
+          "value": 0.72,
+          "unit": "ratio"
+        },
+        {
+          "id": "modulationDepth",
+          "label": "Modulation depth",
+          "kind": "ratio",
+          "value": 46,
+          "unit": "%"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Supply 5.00 V",
+          "componentId": "supplyVoltage"
+        },
+        {
+          "id": "driver",
+          "kind": "driver",
+          "x": 178,
+          "y": 92,
+          "label": "Bias current 32.0 mA",
+          "componentId": "biasCurrent"
+        },
+        {
+          "id": "emitter",
+          "kind": "emitter",
+          "x": 338,
+          "y": 92,
+          "label": "Threshold current 18.0 mA",
+          "componentId": "thresholdCurrent"
+        },
+        {
+          "id": "probe",
+          "kind": "probe",
+          "x": 492,
+          "y": 92,
+          "label": "Modulation depth 46.0 %",
+          "componentId": "modulationDepth"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "Laser drivers need current margin above threshold without losing compliance headroom."
+        }
+      ],
+      "learningGoals": [
+        "Compare threshold margin against optical output to spot under-biased operation.",
+        "Use modulation depth to estimate the available current swing for transmission.",
+        "Watch compliance headroom collapse as bias current rises toward driver limits."
+      ],
+      "waveform": {
+        "type": "laser-driver",
+        "signalOrder": [
+          "biasCurrent",
+          "opticalOutput",
+          "modulationSwing",
+          "compliance"
+        ],
+        "sampleRateHz": 24
+      }
+    },
+    {
+      "id": "optical-link-attenuation",
+      "title": "Optical Link Attenuation",
+      "summary": "Estimate received power, link margin, and eye opening across a simple attenuating optical channel.",
+      "usageFrequency": "weekly",
+      "analysisFocus": "optical-links",
+      "components": [
+        {
+          "id": "launchPowerMw",
+          "label": "Launch power",
+          "kind": "power",
+          "value": 2.4,
+          "unit": "mW"
+        },
+        {
+          "id": "fiberLengthKm",
+          "label": "Fiber length",
+          "kind": "ratio",
+          "value": 12,
+          "unit": "ratio"
+        },
+        {
+          "id": "attenuationDbPerKm",
+          "label": "Attenuation",
+          "kind": "attenuation",
+          "value": 0.24,
+          "unit": "dB"
+        },
+        {
+          "id": "receiverSensitivity",
+          "label": "Receiver sensitivity",
+          "kind": "power",
+          "value": 0.22,
+          "unit": "mW"
+        },
+        {
+          "id": "extinctionRatio",
+          "label": "Extinction ratio",
+          "kind": "ratio",
+          "value": 7.2,
+          "unit": "ratio"
+        }
+      ],
+      "scene": [
+        {
+          "id": "source",
+          "kind": "source",
+          "x": 28,
+          "y": 92,
+          "label": "Launch power 2.40 mW",
+          "componentId": "launchPowerMw"
+        },
+        {
+          "id": "link",
+          "kind": "link",
+          "x": 178,
+          "y": 92,
+          "label": "Fiber length 12.0",
+          "componentId": "fiberLengthKm"
+        },
+        {
+          "id": "probe-loss",
+          "kind": "probe",
+          "x": 338,
+          "y": 92,
+          "label": "Attenuation 0.24 dB",
+          "componentId": "attenuationDbPerKm"
+        },
+        {
+          "id": "sensor",
+          "kind": "sensor",
+          "x": 492,
+          "y": 92,
+          "label": "Receiver sensitivity 0.22 mW",
+          "componentId": "receiverSensitivity"
+        },
+        {
+          "id": "label",
+          "kind": "label",
+          "x": 24,
+          "y": 28,
+          "label": "Optical link budgets trade launch power and receiver sensitivity against accumulated path loss."
+        }
+      ],
+      "learningGoals": [
+        "Correlate path loss with received power and link margin.",
+        "Use extinction ratio to estimate eye opening after attenuation.",
+        "Compare delivery ratio and margin to decide whether the link stays comfortably above receiver sensitivity."
+      ],
+      "waveform": {
+        "type": "optical-link",
+        "signalOrder": [
+          "launchPower",
+          "receivedPower",
+          "linkMargin",
+          "eyeOpening"
+        ],
+        "sampleRateHz": 16
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "presetId": "led-forward-efficiency",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Optical Output",
+          "value": 90.72,
+          "unit": "mW"
+        },
+        {
+          "label": "Electrical Power",
+          "value": 59.4,
+          "unit": "mW"
+        },
+        {
+          "label": "Wall-Plug Efficiency",
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "label": "Thermal Load",
+          "value": 0,
+          "unit": "mW"
+        },
+        {
+          "label": "Headroom",
+          "value": 1.2,
+          "unit": "V"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "current": 12.96,
+            "opticalPower": 65.318,
+            "thermalLoad": 0,
+            "efficiency": 100
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "current": 15.48,
+            "opticalPower": 78.019,
+            "thermalLoad": 0,
+            "efficiency": 100
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "current": 18,
+            "opticalPower": 90.72,
+            "thermalLoad": 0,
+            "efficiency": 100
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "photodiode-tia-sensing",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Photo Current",
+          "value": 0.958,
+          "unit": "mA"
+        },
+        {
+          "label": "Output Voltage",
+          "value": 3.736,
+          "unit": "V"
+        },
+        {
+          "label": "Noise Margin",
+          "value": 57.06,
+          "unit": "%"
+        },
+        {
+          "label": "Sensing Gain",
+          "value": 2.262,
+          "unit": "V/W"
+        },
+        {
+          "label": "Dark Current",
+          "value": 0.03,
+          "unit": "mA"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "opticalPower": 0.928,
+            "photoCurrent": 0.568,
+            "outputVoltage": 2.215,
+            "noiseMargin": 60.863
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "opticalPower": 1.6,
+            "photoCurrent": 0.958,
+            "outputVoltage": 3.736,
+            "noiseMargin": 57.06
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "opticalPower": 0.928,
+            "photoCurrent": 0.568,
+            "outputVoltage": 2.215,
+            "noiseMargin": 60.863
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "laser-diode-driver-margin",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Margin Current",
+          "value": 14,
+          "unit": "mA"
+        },
+        {
+          "label": "Optical Output",
+          "value": 10.08,
+          "unit": "mW"
+        },
+        {
+          "label": "Driver Stress",
+          "value": 177.778,
+          "unit": "%"
+        },
+        {
+          "label": "Modulation Swing",
+          "value": 7.36,
+          "unit": "mA"
+        },
+        {
+          "label": "Compliance Headroom",
+          "value": 1.28,
+          "unit": "V"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "biasCurrent": 26.88,
+            "opticalOutput": 6.394,
+            "modulationSwing": 6.182,
+            "compliance": 1.587
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "biasCurrent": 32,
+            "opticalOutput": 10.08,
+            "modulationSwing": 7.36,
+            "compliance": 1.28
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "biasCurrent": 26.88,
+            "opticalOutput": 6.394,
+            "modulationSwing": 6.182,
+            "compliance": 1.587
+          }
+        }
+      ]
+    },
+    {
+      "presetId": "optical-link-attenuation",
+      "waveformDurationMs": 6000,
+      "waveformSampleCount": 9,
+      "expectedMetrics": [
+        {
+          "label": "Path Loss",
+          "value": 2.88,
+          "unit": "dB"
+        },
+        {
+          "label": "Received Power",
+          "value": 1.237,
+          "unit": "mW"
+        },
+        {
+          "label": "Link Margin",
+          "value": 7.498,
+          "unit": "dB"
+        },
+        {
+          "label": "Eye Opening",
+          "value": 59.616,
+          "unit": "%"
+        },
+        {
+          "label": "Delivery Ratio",
+          "value": 51.523,
+          "unit": "%"
+        }
+      ],
+      "waveformCheckpoints": [
+        {
+          "sampleIndex": 0,
+          "expectedSignals": {
+            "launchPower": 2.4,
+            "receivedPower": 1.237,
+            "linkMargin": 7.499,
+            "eyeOpening": 59.616
+          }
+        },
+        {
+          "sampleIndex": 4,
+          "expectedSignals": {
+            "launchPower": 2.112,
+            "receivedPower": 1.088,
+            "linkMargin": 6.942,
+            "eyeOpening": 57.616
+          }
+        },
+        {
+          "sampleIndex": 8,
+          "expectedSignals": {
+            "launchPower": 1.824,
+            "receivedPower": 0.94,
+            "linkMargin": 6.307,
+            "eyeOpening": 55.616
+          }
+        }
+      ]
+    }
+  ]
+}

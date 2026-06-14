@@ -1,0 +1,147 @@
+{
+  "formatVersion": "phase-1-analog-v1",
+  "domain": "analog-electronics",
+  "generatedAt": "2026-06-05T00:00:00.000Z",
+  "presets": [
+    {
+      "id": "rc-low-pass",
+      "title": "RC Low-Pass Filter",
+      "summary": "Daily analog baseline for cutoff, charging, and smoothing behavior.",
+      "usageFrequency": "daily",
+      "analysisFocus": "transient",
+      "components": [
+        { "id": "vin", "label": "Vin", "kind": "source", "value": 5, "unit": "V" },
+        { "id": "r1", "label": "R1", "kind": "resistor", "value": 1000, "unit": "Ohm" },
+        { "id": "c1", "label": "C1", "kind": "capacitor", "value": 0.000001, "unit": "F" }
+      ],
+      "scene": [
+        { "id": "w1", "kind": "wire", "x": 40, "y": 90, "x2": 90, "y2": 90 },
+        { "id": "source", "kind": "source", "x": 90, "y": 90, "label": "Vin", "componentId": "vin" },
+        { "id": "w2", "kind": "wire", "x": 115, "y": 90, "x2": 180, "y2": 90 },
+        { "id": "r1", "kind": "resistor", "x": 180, "y": 90, "x2": 270, "y2": 90, "label": "1 kOhm", "componentId": "r1" },
+        { "id": "node-out", "kind": "node", "x": 300, "y": 90, "label": "Vout" },
+        { "id": "w3", "kind": "wire", "x": 300, "y": 90, "x2": 370, "y2": 90 },
+        { "id": "c1", "kind": "capacitor", "x": 300, "y": 90, "x2": 300, "y2": 180, "label": "1 uF", "componentId": "c1" },
+        { "id": "g1", "kind": "ground", "x": 300, "y": 200 },
+        { "id": "lbl", "kind": "label", "x": 38, "y": 48, "label": "Transient response and cutoff preview" }
+      ],
+      "learningGoals": [
+        "Estimate cutoff frequency from R and C values.",
+        "Relate the time constant to the charging waveform.",
+        "Compare the schematic view with measured output behavior."
+      ],
+      "waveform": { "type": "rc-step", "amplitude": 5 }
+    },
+    {
+      "id": "rl-step",
+      "title": "RL Step Network",
+      "summary": "Weekly analog check for inductor current rise and stored energy.",
+      "usageFrequency": "weekly",
+      "analysisFocus": "transient",
+      "components": [
+        { "id": "vin", "label": "Vin", "kind": "source", "value": 12, "unit": "V" },
+        { "id": "r1", "label": "R1", "kind": "resistor", "value": 220, "unit": "Ohm" },
+        { "id": "l1", "label": "L1", "kind": "inductor", "value": 0.01, "unit": "H" }
+      ],
+      "scene": [
+        { "id": "w1", "kind": "wire", "x": 40, "y": 90, "x2": 90, "y2": 90 },
+        { "id": "source", "kind": "source", "x": 90, "y": 90, "label": "Vin", "componentId": "vin" },
+        { "id": "w2", "kind": "wire", "x": 115, "y": 90, "x2": 190, "y2": 90 },
+        { "id": "l1", "kind": "inductor", "x": 190, "y": 90, "x2": 280, "y2": 90, "label": "10 mH", "componentId": "l1" },
+        { "id": "w3", "kind": "wire", "x": 280, "y": 90, "x2": 360, "y2": 90 },
+        { "id": "r1", "kind": "resistor", "x": 360, "y": 90, "x2": 430, "y2": 90, "label": "220 Ohm", "componentId": "r1" },
+        { "id": "w4", "kind": "wire", "x": 430, "y": 90, "x2": 430, "y2": 180 },
+        { "id": "g1", "kind": "ground", "x": 430, "y": 200 },
+        { "id": "lbl", "kind": "label", "x": 38, "y": 48, "label": "Current ramp and stored energy preview" }
+      ],
+      "learningGoals": [
+        "Observe current rise versus the RL time constant.",
+        "Estimate steady-state current from source voltage and resistance.",
+        "Connect inductor energy to waveform settling time."
+      ],
+      "waveform": { "type": "rl-step", "amplitude": 12 }
+    },
+    {
+      "id": "op-amp-stage",
+      "title": "Non-Inverting Op-Amp Stage",
+      "summary": "Daily gain-stage reference for feedback intuition and sinusoidal response.",
+      "usageFrequency": "daily",
+      "analysisFocus": "steady-state",
+      "components": [
+        { "id": "vin", "label": "Vin", "kind": "source", "value": 0.5, "unit": "V" },
+        { "id": "rg", "label": "Rg", "kind": "resistor", "value": 1000, "unit": "Ohm" },
+        { "id": "rf", "label": "Rf", "kind": "resistor", "value": 4000, "unit": "Ohm" },
+        { "id": "u1", "label": "U1", "kind": "op-amp", "value": 1, "unit": "stage" }
+      ],
+      "scene": [
+        { "id": "w1", "kind": "wire", "x": 40, "y": 120, "x2": 130, "y2": 120 },
+        { "id": "source", "kind": "source", "x": 130, "y": 120, "label": "Vin", "componentId": "vin" },
+        { "id": "w2", "kind": "wire", "x": 155, "y": 120, "x2": 220, "y2": 120 },
+        { "id": "op1", "kind": "op-amp", "x": 260, "y": 120, "label": "U1", "componentId": "u1" },
+        { "id": "w3", "kind": "wire", "x": 315, "y": 120, "x2": 400, "y2": 120 },
+        { "id": "node-out", "kind": "node", "x": 400, "y": 120, "label": "Vout" },
+        { "id": "rf", "kind": "resistor", "x": 370, "y": 78, "x2": 250, "y2": 78, "label": "4 kOhm", "componentId": "rf" },
+        { "id": "w4", "kind": "wire", "x": 250, "y": 78, "x2": 250, "y2": 104 },
+        { "id": "rg", "kind": "resistor", "x": 230, "y": 144, "x2": 230, "y2": 205, "label": "1 kOhm", "componentId": "rg" },
+        { "id": "g1", "kind": "ground", "x": 230, "y": 225 },
+        { "id": "lbl", "kind": "label", "x": 38, "y": 48, "label": "Closed-loop gain and sinusoidal response preview" }
+      ],
+      "learningGoals": [
+        "Relate resistor ratio to closed-loop gain.",
+        "Inspect feedback paths directly on the schematic preview.",
+        "Use sinusoidal input to verify output amplitude scaling."
+      ],
+      "waveform": { "type": "op-amp-sine", "amplitude": 0.5, "frequencyHz": 120 }
+    }
+  ],
+  "fixtures": [
+    {
+      "presetId": "rc-low-pass",
+      "expectedMetrics": [
+        { "label": "Cutoff", "value": 159.154943, "unit": "Hz" },
+        { "label": "Time Constant", "value": 1, "unit": "ms" },
+        { "label": "Input Step", "value": 5, "unit": "V" }
+      ],
+      "waveformSampleCount": 32,
+      "waveformDurationMs": 5,
+      "waveformCheckpoints": [
+        { "sampleIndex": 0, "expectedValue": 0 },
+        { "sampleIndex": 6, "expectedValue": 3.1003000038 },
+        { "sampleIndex": 15, "expectedValue": 4.5551049762 },
+        { "sampleIndex": 31, "expectedValue": 4.966310265 }
+      ]
+    },
+    {
+      "presetId": "rl-step",
+      "expectedMetrics": [
+        { "label": "Time Constant", "value": 0.045454545, "unit": "ms" },
+        { "label": "Steady Current", "value": 54.5454545, "unit": "mA" },
+        { "label": "Stored Energy", "value": 0.014876033, "unit": "mJ" }
+      ],
+      "waveformSampleCount": 32,
+      "waveformDurationMs": 1,
+      "waveformCheckpoints": [
+        { "sampleIndex": 0, "expectedValue": 0 },
+        { "sampleIndex": 6, "expectedValue": 53.773654768 },
+        { "sampleIndex": 15, "expectedValue": 54.5441554564 },
+        { "sampleIndex": 31, "expectedValue": 54.5454544848 }
+      ]
+    },
+    {
+      "presetId": "op-amp-stage",
+      "expectedMetrics": [
+        { "label": "Closed-Loop Gain", "value": 5, "unit": "V/V" },
+        { "label": "Input Amplitude", "value": 0.5, "unit": "Vpk" },
+        { "label": "Output Amplitude", "value": 2.5, "unit": "Vpk" }
+      ],
+      "waveformSampleCount": 32,
+      "waveformDurationMs": 10,
+      "waveformCheckpoints": [
+        { "sampleIndex": 0, "expectedValue": 0 },
+        { "sampleIndex": 6, "expectedValue": 2.484482493 },
+        { "sampleIndex": 15, "expectedValue": -1.2132549063 },
+        { "sampleIndex": 31, "expectedValue": 2.3776412907 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+.optoelectronics-photonics-page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  color: #eefcff;
+  background:
+    radial-gradient(circle at top left, rgba(120, 231, 242, 0.2), transparent 32%),
+    radial-gradient(circle at top right, rgba(255, 214, 102, 0.16), transparent 28%),
+    linear-gradient(180deg, #071219 0%, #10212a 100%);
+  min-height: 100%;
+}
+
+.optoelectronics-photonics-page__hero,
+.optoelectronics-photonics-page__panel,
+.optoelectronics-photonics-page__preset {
+  background: rgba(10, 27, 35, 0.82);
+  border: 1px solid rgba(120, 231, 242, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+}
+
+.optoelectronics-photonics-page__hero,
+.optoelectronics-photonics-page__panel {
+  padding: 1.25rem;
+}
+
+.optoelectronics-photonics-page__eyebrow,
+.optoelectronics-photonics-page__status {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #78e7f2;
+}
+
+.optoelectronics-photonics-page__presets,
+.optoelectronics-photonics-page__workspace {
+  display: grid;
+  gap: 1rem;
+}
+
+.optoelectronics-photonics-page__presets {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.optoelectronics-photonics-page__preset {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.optoelectronics-photonics-page__preset-active {
+  outline: 2px solid #ffd666;
+  transform: translateY(-1px);
+}
+
+.optoelectronics-photonics-page__workspace {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.optoelectronics-photonics-page__controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.optoelectronics-photonics-page__analysis-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.optoelectronics-photonics-page__analysis-form label,
+.optoelectronics-photonics-page__controls label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.optoelectronics-photonics-page__analysis-form input,
+.optoelectronics-photonics-page__controls input {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 231, 242, 0.25);
+  background: rgba(5, 14, 19, 0.9);
+  color: inherit;
+}
+
+.optoelectronics-photonics-page__scenario-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(120, 231, 242, 0.14);
+}
+
+.optoelectronics-photonics-page__scenario-header,
+.optoelectronics-photonics-page__scenario-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.optoelectronics-photonics-page__scenario-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.optoelectronics-photonics-page__scenario-actions {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.optoelectronics-photonics-page__scenario-action,
+.optoelectronics-photonics-page__scenario-reset {
+  padding: 0.8rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 231, 242, 0.24);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  cursor: pointer;
+}
+
+.optoelectronics-photonics-page__scenario-action {
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.optoelectronics-photonics-page__learning-goals,
+.optoelectronics-photonics-page__primitive-list,
+.optoelectronics-photonics-page__contract-list,
+.optoelectronics-photonics-page__checkpoint-signals,
+.optoelectronics-photonics-page__metric-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.optoelectronics-photonics-page__primitive-list li,
+.optoelectronics-photonics-page__contract-list li,
+.optoelectronics-photonics-page__checkpoint-row,
+.optoelectronics-photonics-page__metric-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.optoelectronics-photonics-page__contract-list li span,
+.optoelectronics-photonics-page__primitive-list li span,
+.optoelectronics-photonics-page__checkpoint-row span:first-child {
+  color: #78e7f2;
+}
+
+canvas,
+pre {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 14px;
+  background: rgba(3, 10, 14, 0.92);
+}
+
+.optoelectronics-photonics-page__waveform-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: rgba(3, 10, 14, 0.92);
+  margin-top: 0.75rem;
+}
+
+.optoelectronics-photonics-page__wave-lane-row {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(120, 231, 242, 0.08);
+}
+
+.optoelectronics-photonics-page__wave-grid {
+  stroke: rgba(120, 231, 242, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  fill: none;
+}
+
+.optoelectronics-photonics-page__wave-grid--mid {
+  stroke: rgba(255, 214, 102, 0.18);
+  stroke-dasharray: 2 8;
+}
+
+.optoelectronics-photonics-page__wave-lane {
+  stroke: #ffd666;
+  stroke-width: 2.25;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.optoelectronics-photonics-page__wave-label,
+.optoelectronics-photonics-page__wave-level {
+  fill: #eefcff;
+  font-size: 11px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.optoelectronics-photonics-page__wave-level {
+  fill: rgba(238, 252, 255, 0.72);
+}
+
+pre {
+  overflow: auto;
+  padding: 1rem;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.optoelectronics-photonics-page__checkpoint-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.optoelectronics-photonics-page__checkpoint-card {
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(120, 231, 242, 0.14);
+}
+
+.optoelectronics-photonics-page__checkpoint-card--mismatch {
+  border-color: rgba(255, 162, 102, 0.72);
+}
+
+.optoelectronics-photonics-page__checkpoint-header,
+.optoelectronics-photonics-page__parity-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.optoelectronics-photonics-page__parity-button,
+.optoelectronics-photonics-page__parity-input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 231, 242, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+}
+
+.optoelectronics-photonics-page__parity-input input {
+  max-width: 240px;
+}
+
+.optoelectronics-photonics-page__parity-status {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(120, 231, 242, 0.14);
+  margin-bottom: 0.9rem;
+}
+
+.optoelectronics-photonics-page__imported-meta,
+.optoelectronics-photonics-page__delta-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  list-style: none;
+}
+
+.optoelectronics-photonics-page__imported-meta li,
+.optoelectronics-photonics-page__delta-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.optoelectronics-photonics-page__imported-meta li span {
+  color: #78e7f2;
+}
+
+.optoelectronics-photonics-page__imported-deltas {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.optoelectronics-photonics-page__imported-deltas h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.optoelectronics-photonics-page__parity-status--success {
+  border-color: rgba(119, 221, 119, 0.48);
+}
+
+.optoelectronics-photonics-page__parity-status--warning {
+  border-color: rgba(255, 214, 102, 0.68);
+}
+
+.optoelectronics-photonics-page__parity-status--error {
+  border-color: rgba(255, 118, 117, 0.72);
+}
+
+@media (max-width: 720px) {
+  .optoelectronics-photonics-page {
+    padding: 1rem;
+  }
+
+  .optoelectronics-photonics-page__scenario-header,
+  .optoelectronics-photonics-page__checkpoint-header,
+  .optoelectronics-photonics-page__parity-actions {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

@@ -1,0 +1,422 @@
+:host {
+  --bg: #041018;
+  --panel: rgba(9, 24, 29, 0.84);
+  --surface: rgba(11, 29, 34, 0.8);
+  --card: rgba(6, 17, 24, 0.84);
+  --line: rgba(110, 231, 183, 0.2);
+  --text: #ecfffb;
+  --muted: #b8ddd4;
+  display: block;
+  min-height: 100dvh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 24%),
+    radial-gradient(circle at top right, rgba(52, 211, 153, 0.18), transparent 28%),
+    linear-gradient(180deg, #07141d 0%, var(--bg) 100%);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.page-shell {
+  width: min(1400px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero-panel,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 28px 80px rgba(1, 10, 14, 0.32);
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.panel {
+  padding: 1.25rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  margin-top: 0.45rem;
+  font-size: clamp(2.3rem, 4vw, 4.6rem);
+  line-height: 0.98;
+}
+
+.eyebrow,
+.status-label,
+.preset-frequency,
+.metric-unit,
+.component-kind,
+.analysis-form span,
+.component-form__field span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-summary,
+.panel-heading p,
+.learning-strip li,
+.scope-note p,
+.component-editor__header p,
+.waveform-copy p,
+.preset-summary,
+.component-value,
+.metric-label,
+.parity-import-status__detail {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero-summary {
+  max-width: 64ch;
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.status-grid,
+.preset-list,
+.component-list,
+.metric-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.preset-list,
+.component-list,
+.metric-grid,
+.primitive-summary {
+  padding: 0;
+  list-style: none;
+}
+
+.status-card,
+.scope-note,
+.component-form__unit,
+.primitive-chip,
+.preset-card,
+.component-card,
+.metric-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.status-card,
+.scope-note,
+.preset-card,
+.component-card,
+.metric-card {
+  border-radius: 18px;
+}
+
+.status-card {
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+}
+
+.status-value,
+.preset-title,
+.component-label,
+.metric-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.status-value {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panel-heading {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.preset-panel {
+  grid-column: span 3;
+}
+.schematic-panel {
+  grid-column: span 5;
+}
+.analysis-panel {
+  grid-column: span 4;
+}
+.inventory-panel {
+  grid-column: span 12;
+}
+
+.preset-card {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 1rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.preset-card:hover,
+.preset-card:focus-visible {
+  outline: none;
+  border-color: rgba(52, 211, 153, 0.55);
+  transform: translateY(-1px);
+}
+
+.preset-card-active {
+  border-color: rgba(245, 158, 11, 0.64);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(7, 18, 25, 0.84));
+}
+
+.learning-strip,
+.component-editor {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.learning-strip ul {
+  margin-top: 0.8rem;
+  padding-left: 1.1rem;
+}
+
+.schematic-canvas,
+.waveform-svg {
+  width: 100%;
+  height: auto;
+}
+
+.schematic-canvas {
+  border: 1px solid rgba(110, 231, 183, 0.14);
+  border-radius: 20px;
+  background: #08111d;
+}
+
+.primitive-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.primitive-chip {
+  display: inline-flex;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(5, 15, 22, 0.82);
+}
+
+.analysis-form,
+.component-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.analysis-form label,
+.component-form__field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.analysis-form input,
+.component-form__input-row input {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 14px;
+  background: rgba(4, 12, 18, 0.92);
+  color: var(--text);
+}
+
+.analysis-form input:focus-visible,
+.component-form__input-row input:focus-visible,
+.preset-card:focus-visible {
+  outline: 2px solid rgba(52, 211, 153, 0.55);
+  outline-offset: 2px;
+}
+
+.metric-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.component-editor__header,
+.waveform-copy {
+  margin-bottom: 0.8rem;
+}
+
+.component-form__input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.component-form__unit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 0.8rem;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.metric-card,
+.component-card,
+.scope-note {
+  padding: 1rem;
+}
+
+.waveform-svg {
+  border: 1px solid rgba(110, 231, 183, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(8, 17, 29, 0.96), rgba(9, 15, 28, 0.96));
+}
+.wave-lane-row {
+  fill: rgba(12, 28, 30, 0.82);
+  stroke: rgba(110, 231, 183, 0.08);
+}
+.wave-grid {
+  fill: none;
+  stroke: rgba(110, 231, 183, 0.16);
+  stroke-width: 1;
+}
+.wave-grid-mid {
+  stroke-dasharray: 4 6;
+  stroke-opacity: 0.9;
+}
+.wave-lane {
+  fill: none;
+  stroke: #34d399;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wave-label {
+  fill: #d1fae5;
+  font-size: 12px;
+}
+.wave-level {
+  fill: rgba(184, 221, 212, 0.9);
+  font-size: 11px;
+}
+
+.parity-export {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.parity-export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.parity-export__button {
+  width: fit-content;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.parity-export__input {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.parity-import-status {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(5, 15, 22, 0.82);
+}
+
+.parity-import-status__summary {
+  font-weight: 600;
+}
+
+.parity-import-status__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.parity-import-status--success {
+  border-color: rgba(52, 211, 153, 0.44);
+}
+
+.parity-import-status--warning {
+  border-color: rgba(245, 158, 11, 0.44);
+}
+
+.parity-import-status--error {
+  border-color: rgba(248, 113, 113, 0.44);
+}
+
+@media (max-width: 1100px) {
+  .hero-panel,
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preset-panel,
+  .schematic-panel,
+  .analysis-panel,
+  .inventory-panel {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 1rem, 100%);
+    padding: 1rem 0 2rem;
+  }
+
+  .hero-panel,
+  .panel {
+    border-radius: 20px;
+    padding: 1rem;
+  }
+
+  .analysis-form,
+  .component-form,
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}

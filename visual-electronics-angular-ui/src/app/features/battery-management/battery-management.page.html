@@ -1,0 +1,349 @@
+<main class="battery-page">
+  <section class="battery-page__hero" aria-labelledby="phase11-title">
+    <div>
+      <p class="battery-page__eyebrow">Phase 11 · Complete · {{ phaseProgress }}%</p>
+      <h1 id="phase11-title">Battery management workbench</h1>
+      <p class="battery-page__summary">
+        Phase 11 starts the Angular source-of-truth Battery Management Systems workbench with
+        deterministic presets, pack-health metrics, waveform sampling, and an exportable parity
+        contract for the eventual Vulkan port.
+      </p>
+    </div>
+
+    <div class="battery-page__status-grid" aria-label="Phase status summary">
+      <article class="battery-page__status-card">
+        <p>Preferred renderer</p>
+        <strong>{{ rendererStatus().preferred }}</strong>
+      </article>
+      <article class="battery-page__status-card">
+        <p>Active preview</p>
+        <strong>{{ rendererStatus().active }}</strong>
+      </article>
+      <article class="battery-page__status-card">
+        <p>Current focus</p>
+        <strong>Battery management</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="battery-page__workspace" aria-label="Battery management workspace">
+    <section class="battery-page__panel" aria-labelledby="battery-preset-title">
+      <div class="battery-page__panel-heading">
+        <h2 id="battery-preset-title">Preset library</h2>
+        <p>{{ rendererStatus().summary }}</p>
+      </div>
+
+      <div class="battery-page__preset-list">
+        @for (preset of presets; track trackByPreset($index, preset)) {
+          <button
+            type="button"
+            class="battery-page__preset-button"
+            [class.battery-page__preset-button--active]="preset.id === selectedPreset().id"
+            [attr.aria-pressed]="preset.id === selectedPreset().id"
+            (click)="selectPreset(preset.id)"
+          >
+            <span>{{ preset.usageFrequency }}</span>
+            <strong>{{ preset.title }}</strong>
+            <small>{{ preset.summary }}</small>
+          </button>
+        }
+      </div>
+
+      <div class="battery-page__learning-strip">
+        <h3>Learning goals</h3>
+        <ul>
+          @for (goal of selectedPreset().learningGoals; track trackByIndex($index)) {
+            <li>{{ goal }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="battery-page__panel" aria-labelledby="battery-schematic-title">
+      <div class="battery-page__panel-heading">
+        <h2 id="battery-schematic-title">Schematic preview</h2>
+        <p>Deterministic scene primitives mirror the authored BMS contract.</p>
+      </div>
+
+      <canvas
+        #previewCanvas
+        class="battery-page__canvas"
+        width="560"
+        height="260"
+        aria-label="Canvas preview of the selected battery-management circuit"
+      ></canvas>
+
+      <ul class="battery-page__primitive-list" aria-label="Scene primitives">
+        @for (primitive of activeCircuit().scene; track primitive.id) {
+          @if (primitive.label) {
+            <li>
+              <span>{{ primitive.kind }}</span>
+              <strong>{{ primitive.label }}</strong>
+            </li>
+          }
+        }
+      </ul>
+    </section>
+
+    <section class="battery-page__panel" aria-labelledby="battery-analysis-title">
+      <div class="battery-page__panel-heading">
+        <h2 id="battery-analysis-title">BMS analysis</h2>
+        <p>
+          Adjust pack-level operating conditions and inspect deterministic metric and waveform
+          changes.
+        </p>
+      </div>
+
+      <form class="battery-page__analysis-form" [formGroup]="analysisForm">
+        <label>
+          <span>Time window (ms)</span>
+          <input type="number" formControlName="durationMs" min="10" max="120000" />
+        </label>
+        <label>
+          <span>Samples</span>
+          <input type="number" formControlName="sampleCount" min="5" max="65" />
+        </label>
+        <button type="button" class="battery-page__reset-button" (click)="resetPresetValues()">
+          Reset preset
+        </button>
+      </form>
+
+      <div class="battery-page__component-editor">
+        <h3>Component editor</h3>
+        <form class="battery-page__component-form" [formGroup]="componentForm">
+          @for (
+            component of activeCircuit().components;
+            track trackByComponent($index, component)
+          ) {
+            <label>
+              <span>{{ component.label }}</span>
+              <div>
+                <input
+                  type="number"
+                  [formControlName]="component.id"
+                  step="any"
+                  (input)="updateComponentValue(component.id, $any($event.target).value)"
+                />
+                <small>{{ component.unit }}</small>
+              </div>
+            </label>
+          }
+        </form>
+
+        @if (presetActions().length > 0) {
+          <section class="battery-page__scenario-panel" aria-label="Preset interaction scenarios">
+            <div class="battery-page__scenario-header">
+              <div>
+                <h3>Preset scenarios</h3>
+                <p>
+                  Apply guided battery-management changes for the active preset, or reset to the
+                  authored baseline.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="battery-page__scenario-reset"
+                (click)="resetPresetValues()"
+              >
+                Reset preset
+              </button>
+            </div>
+
+            <div class="battery-page__scenario-actions">
+              @for (action of presetActions(); track action.id) {
+                <button
+                  type="button"
+                  class="battery-page__scenario-action"
+                  (click)="applyPresetAction(action.id)"
+                >
+                  <strong>{{ action.label }}</strong>
+                  <span>{{ action.detail }}</span>
+                </button>
+              }
+            </div>
+          </section>
+        }
+      </div>
+
+      <ul class="battery-page__metric-grid" aria-label="Computed battery-management metrics">
+        @for (metric of metrics(); track trackByMetric($index, metric)) {
+          <li>
+            <p>{{ metric.label }}</p>
+            <strong>{{ formatValue(metric.value) }}</strong>
+            <span>{{ metric.unit }}</span>
+          </li>
+        }
+      </ul>
+
+      <section class="battery-page__waveform-panel" aria-labelledby="battery-waveform-title">
+        <div class="battery-page__panel-heading battery-page__panel-heading--tight">
+          <h3 id="battery-waveform-title">Waveform scope</h3>
+          <p>{{ waveformSummary() }}</p>
+        </div>
+
+        <svg
+          class="battery-page__waveform-svg"
+          [attr.viewBox]="'0 0 620 ' + waveformHeight()"
+          role="img"
+          aria-label="Battery waveform scope for the selected preset"
+        >
+          <rect x="0" y="0" width="620" [attr.height]="waveformHeight()" rx="16" ry="16"></rect>
+          @for (lane of waveformLanes(); track trackByWaveformLane($index)) {
+            <rect
+              class="battery-page__wave-lane-row"
+              x="8"
+              [attr.y]="lane.rowTop"
+              width="604"
+              [attr.height]="lane.rowBottom - lane.rowTop"
+              rx="10"
+              ry="10"
+            ></rect>
+          }
+          @for (line of waveformGridLines(); track trackByIndex($index)) {
+            <path class="battery-page__wave-grid" [attr.d]="'M8 ' + line.y + ' H612'"></path>
+            <path
+              class="battery-page__wave-grid battery-page__wave-grid--mid"
+              [attr.d]="'M112 ' + line.midY + ' H604'"
+            ></path>
+          }
+          @for (lane of waveformLanes(); track trackByWaveformLane($index)) {
+            <path class="battery-page__wave-lane" [attr.d]="lane.path"></path>
+            <text class="battery-page__wave-label" x="20" [attr.y]="lane.labelY">
+              {{ lane.signalId.toUpperCase() }}={{ lane.currentLabel }}
+            </text>
+            <text
+              class="battery-page__wave-level battery-page__wave-level--high"
+              x="86"
+              [attr.y]="lane.maxY + 4"
+            >
+              {{ lane.maxLabel }}
+            </text>
+            <text
+              class="battery-page__wave-level battery-page__wave-level--low"
+              x="86"
+              [attr.y]="lane.minY + 4"
+            >
+              {{ lane.minLabel }}
+            </text>
+          }
+        </svg>
+      </section>
+
+      <section class="battery-page__checkpoint-panel" aria-labelledby="battery-checkpoint-title">
+        <div class="battery-page__panel-heading battery-page__panel-heading--tight">
+          <h3 id="battery-checkpoint-title">Fixture checkpoints</h3>
+          <p>{{ checkpointSummary() }}</p>
+        </div>
+
+        <div class="battery-page__checkpoint-grid">
+          @for (checkpoint of parityCheckpointCards(); track checkpoint.id) {
+            <article
+              class="battery-page__checkpoint-card"
+              [class.battery-page__checkpoint-card--mismatch]="checkpoint.mismatchedSignalCount > 0"
+            >
+              <div class="battery-page__checkpoint-header">
+                <p>Sample {{ checkpoint.sampleIndex }}</p>
+                <strong>{{ formatValue(checkpoint.timeMs) }} ms</strong>
+              </div>
+
+              <ul class="battery-page__checkpoint-signals">
+                @for (signalRow of checkpoint.signalRows; track signalRow.id) {
+                  <li class="battery-page__checkpoint-row">
+                    <span>{{ signalRow.signalId }}</span>
+                    <span
+                      >Expected {{ signalRow.expectedLabel }} · Actual
+                      {{ signalRow.actualLabel }}</span
+                    >
+                    <strong>{{ signalRow.matchesFixture ? "match" : "drift" }}</strong>
+                  </li>
+                }
+              </ul>
+            </article>
+          }
+        </div>
+      </section>
+    </section>
+
+    <section class="battery-page__panel" aria-labelledby="battery-parity-title">
+      <div class="battery-page__panel-heading">
+        <h2 id="battery-parity-title">Phase 11 contract</h2>
+        <p>
+          Portable BMS parity-pack coverage for downstream validation and eventual Vulkan parity.
+        </p>
+      </div>
+
+      <ul class="battery-page__contract-list">
+        <li>
+          <span>Format</span><strong>{{ parityPack.formatVersion }}</strong>
+        </li>
+        <li>
+          <span>Domain</span><strong>{{ parityPack.domain }}</strong>
+        </li>
+        <li>
+          <span>Presets</span><strong>{{ parityPack.presets.length }}</strong>
+        </li>
+        <li>
+          <span>Fixtures</span><strong>{{ parityPack.fixtures.length }}</strong>
+        </li>
+      </ul>
+
+      <div class="battery-page__parity-export">
+        <p>
+          Portable parity pack: {{ parityPack.presets.length }} presets,
+          {{ parityPack.fixtures.length }} fixtures, format {{ parityPack.formatVersion }}.
+        </p>
+        <div class="battery-page__parity-actions">
+          <button type="button" class="battery-page__parity-button" (click)="downloadParityPack()">
+            Download Phase 11 parity pack
+          </button>
+          <label class="battery-page__parity-input">
+            <span>Verify imported parity pack</span>
+            <input
+              type="file"
+              accept="application/json,.json"
+              (change)="importParityPack($event)"
+            />
+          </label>
+        </div>
+        <div
+          class="battery-page__parity-status"
+          [class.battery-page__parity-status--success]="parityImportStatus().tone === 'success'"
+          [class.battery-page__parity-status--warning]="parityImportStatus().tone === 'warning'"
+          [class.battery-page__parity-status--error]="parityImportStatus().tone === 'error'"
+        >
+          <p class="battery-page__parity-summary">{{ parityImportStatus().summary }}</p>
+          <p class="battery-page__parity-detail">{{ parityImportStatus().detail }}</p>
+          @if (parityImportStatus().importedFormatVersion) {
+            <p class="battery-page__parity-detail">
+              Format {{ parityImportStatus().importedFormatVersion }} ·
+              {{ parityImportStatus().importedPresetCount }} presets ·
+              {{ parityImportStatus().importedFixtureCount }} fixtures · Generated
+              {{ parityImportStatus().importedGeneratedAt }}
+            </p>
+          }
+          @if (
+            parityImportStatus().missingPresetIds.length > 0 ||
+            parityImportStatus().extraPresetIds.length > 0 ||
+            parityImportStatus().missingFixtureIds.length > 0 ||
+            parityImportStatus().extraFixtureIds.length > 0
+          ) {
+            <ul class="battery-page__parity-list">
+              @if (parityImportStatus().missingPresetIds.length > 0) {
+                <li>Missing presets: {{ parityImportStatus().missingPresetIds.join(", ") }}</li>
+              }
+              @if (parityImportStatus().extraPresetIds.length > 0) {
+                <li>Extra presets: {{ parityImportStatus().extraPresetIds.join(", ") }}</li>
+              }
+              @if (parityImportStatus().missingFixtureIds.length > 0) {
+                <li>Missing fixtures: {{ parityImportStatus().missingFixtureIds.join(", ") }}</li>
+              }
+              @if (parityImportStatus().extraFixtureIds.length > 0) {
+                <li>Extra fixtures: {{ parityImportStatus().extraFixtureIds.join(", ") }}</li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    </section>
+  </section>
+</main>

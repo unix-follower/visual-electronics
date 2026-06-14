@@ -1,0 +1,444 @@
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  color: #10243b;
+  background: #f7f5ef;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid #0f6cbd;
+  outline-offset: 2px;
+}
+
+.sequential-panel {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  border-radius: 18px;
+  background: rgba(8, 15, 31, 0.82);
+}
+
+.sequential-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.sequential-panel__button {
+  align-self: start;
+}
+
+.sequential-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sequential-panel__state-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sequential-panel__state-card {
+  margin: 0;
+}
+
+.wave-level-high {
+  fill: #93c5fd;
+}
+
+.wave-level-low {
+  fill: rgba(245, 158, 11, 0.92);
+}
+
+app-mixed-signal-electronics-page .checkpoint-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+app-mixed-signal-electronics-page .checkpoint-copy {
+  margin-bottom: 0;
+}
+
+app-mixed-signal-electronics-page .checkpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(110, 231, 183, 0.18);
+  border-radius: 18px;
+  background: rgba(5, 15, 22, 0.72);
+}
+
+app-mixed-signal-electronics-page .checkpoint-card--mismatch {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__header,
+app-mixed-signal-electronics-page .checkpoint-card__signal-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: start;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__signals {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__signal-row {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(110, 231, 183, 0.12);
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__signal-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__signal-values {
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.4;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card__signal-state {
+  color: #d1fae5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+app-mixed-signal-electronics-page .checkpoint-card--mismatch .checkpoint-card__signal-state {
+  color: #fcd34d;
+}
+
+app-mixed-signal-electronics-page .scenario-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(110, 231, 183, 0.2);
+}
+
+app-mixed-signal-electronics-page .scenario-panel__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+app-mixed-signal-electronics-page .scenario-panel__reset {
+  align-self: start;
+}
+
+app-mixed-signal-electronics-page .scenario-panel__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+app-mixed-signal-electronics-page .scenario-panel__action {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(110, 231, 183, 0.18);
+  border-radius: 16px;
+  background: rgba(5, 15, 22, 0.72);
+  color: #ecfffb;
+  text-align: left;
+  cursor: pointer;
+}
+
+app-mixed-signal-electronics-page .scenario-panel__action span {
+  color: rgba(184, 221, 212, 0.9);
+  line-height: 1.5;
+}
+
+app-mixed-signal-electronics-page .scenario-panel__action:hover,
+app-mixed-signal-electronics-page .scenario-panel__action:focus-visible {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(11, 29, 34, 0.88);
+}
+
+app-rf-microwave-page .rf-page__instrument {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 0.95rem;
+  background:
+    radial-gradient(circle at top, rgba(91, 239, 255, 0.12), transparent 38%),
+    linear-gradient(180deg, #07141f, #0f2533);
+  border: 1px solid rgba(110, 224, 255, 0.18);
+}
+
+app-rf-microwave-page .rf-page__instrument--spectrum {
+  background:
+    radial-gradient(circle at top right, rgba(255, 185, 87, 0.14), transparent 35%),
+    linear-gradient(180deg, #12131f, #1c2538);
+}
+
+app-rf-microwave-page .rf-page__instrument-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  color: #d7f7ff;
+}
+
+app-rf-microwave-page .rf-page__instrument-header strong,
+app-rf-microwave-page .rf-page__instrument-header span {
+  font-size: 0.9rem;
+  color: #dff7ff;
+}
+
+app-rf-microwave-page .rf-page__instrument-label {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7adff9;
+}
+
+app-rf-microwave-page .rf-page__instrument-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+app-rf-microwave-page .rf-page__instrument-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(249, 225, 139, 0.16);
+  border: 1px solid rgba(249, 225, 139, 0.3);
+  color: #fff1b7;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+app-rf-microwave-page .rf-page__instrument-badge--value {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(140, 222, 244, 0.18);
+  color: #dff7ff;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+app-rf-microwave-page .rf-page__instrument-plot {
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+  background: rgba(3, 10, 16, 0.35);
+  cursor: crosshair;
+}
+
+app-rf-microwave-page .rf-page__instrument-grid {
+  fill: none;
+  stroke: rgba(127, 223, 246, 0.14);
+  stroke-width: 0.6;
+}
+
+app-rf-microwave-page .rf-page__marker-line {
+  stroke: rgba(255, 251, 214, 0.9);
+  stroke-width: 0.9;
+  stroke-dasharray: 2.5 2;
+}
+
+app-rf-microwave-page .rf-page__marker-line--reference {
+  stroke: rgba(249, 225, 139, 0.72);
+  stroke-width: 1.2;
+  stroke-dasharray: 1.5 1.5;
+}
+
+app-rf-microwave-page .rf-page__trace {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.35rem currentColor);
+}
+
+app-rf-microwave-page .rf-page__spectrum-bar {
+  opacity: 0.9;
+  rx: 2;
+}
+
+app-rf-microwave-page .rf-page__spectrum-reference-bar {
+  fill: none;
+  stroke: rgba(249, 225, 139, 0.82);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 1.5;
+  rx: 2;
+}
+
+app-rf-microwave-page .rf-page__legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.65rem;
+}
+
+app-rf-microwave-page .rf-page__instrument-readout {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #effdff;
+}
+
+app-rf-microwave-page .rf-page__instrument-readout span,
+app-rf-microwave-page .rf-page__instrument-readout code {
+  color: #b8edf4;
+}
+
+app-rf-microwave-page .rf-page__compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+app-rf-microwave-page .rf-page__compare-button {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(140, 222, 244, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dff7ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+app-rf-microwave-page .rf-page__compare-panel {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #effdff;
+}
+
+app-rf-microwave-page .rf-page__compare-panel ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+app-rf-microwave-page .rf-page__compare-panel li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+app-rf-microwave-page .rf-page__marker-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+app-rf-microwave-page .rf-page__marker-chip {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 222, 244, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dff7ff;
+  font: inherit;
+  cursor: pointer;
+}
+
+app-rf-microwave-page .rf-page__marker-chip--active {
+  border-color: rgba(255, 219, 115, 0.65);
+  background: rgba(255, 203, 97, 0.16);
+  color: #fff4cc;
+}
+
+app-rf-microwave-page .rf-page__legend-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ebfbff;
+}
+
+app-rf-microwave-page .rf-page__legend-item small {
+  color: #a6d7df;
+}
+
+app-rf-microwave-page .rf-page__legend-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0.65rem currentColor;
+  background: currentColor;
+}
+
+@media (max-width: 760px) {
+  .sequential-panel__state-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sequential-panel__header {
+    flex-direction: column;
+  }
+
+  app-mixed-signal-electronics-page .scenario-panel__header {
+    flex-direction: column;
+  }
+
+  app-mixed-signal-electronics-page .scenario-panel__actions {
+    grid-template-columns: 1fr;
+  }
+
+  app-mixed-signal-electronics-page .checkpoint-grid {
+    grid-template-columns: 1fr;
+  }
+
+  app-rf-microwave-page .rf-page__instrument-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  app-rf-microwave-page .rf-page__compare-actions {
+    width: 100%;
+  }
+}

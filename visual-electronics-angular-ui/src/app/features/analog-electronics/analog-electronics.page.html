@@ -1,0 +1,244 @@
+<main class="page-shell">
+  <section class="hero-panel" aria-labelledby="phase1-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Phase 1 · Complete · {{ phaseProgress }}%</p>
+      <h1 id="phase1-title">Analog electronics workbench</h1>
+      <p class="hero-summary">
+        Phase 1 now ships a reusable analog scene model, interactive circuit analysis, parity-pack
+        export and import verification, and a native WebGPU preview with Canvas 2D fallback for
+        browsers without WebGPU support.
+      </p>
+    </div>
+
+    <div class="status-grid" aria-label="Phase status summary">
+      <article class="status-card accent-sky">
+        <p class="status-label">Preferred renderer</p>
+        <p class="status-value">{{ rendererStatus().preferred }}</p>
+      </article>
+      <article class="status-card accent-gold">
+        <p class="status-label">Active preview</p>
+        <p class="status-value">{{ rendererStatus().active }}</p>
+      </article>
+      <article class="status-card accent-coral">
+        <p class="status-label">Current focus</p>
+        <p class="status-value">Phase 1 complete</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="workspace-grid" aria-label="Analog electronics workspace">
+    <section class="panel preset-panel" aria-labelledby="preset-library-title">
+      <div class="panel-heading">
+        <h2 id="preset-library-title">Preset library</h2>
+        <p>{{ rendererStatus().summary }}</p>
+      </div>
+
+      <ul class="preset-list">
+        @for (preset of presets; track trackByPreset($index, preset)) {
+          <li>
+            <button
+              type="button"
+              class="preset-card"
+              [class.preset-card-active]="preset.id === selectedPreset().id"
+              [attr.aria-pressed]="preset.id === selectedPreset().id"
+              (click)="selectPreset(preset.id)"
+            >
+              <span class="preset-frequency">{{ preset.usageFrequency }}</span>
+              <span class="preset-title">{{ preset.title }}</span>
+              <span class="preset-summary">{{ preset.summary }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="learning-strip">
+        <h3>Learning goals</h3>
+        <ul>
+          @for (goal of selectedPreset().learningGoals; track $index) {
+            <li>{{ goal }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel schematic-panel" aria-labelledby="schematic-title">
+      <div class="panel-heading">
+        <h2 id="schematic-title">Schematic preview</h2>
+        <p>{{ activeCircuit().analysisFocus }} analysis for {{ activeCircuit().title }}</p>
+      </div>
+
+      <canvas
+        #previewCanvas
+        class="schematic-canvas"
+        width="460"
+        height="260"
+        aria-label="Canvas preview of the selected analog circuit"
+      ></canvas>
+
+      <ul class="primitive-summary" aria-label="Scene primitives">
+        @for (primitive of activeCircuit().scene; track trackByPrimitive($index, primitive)) {
+          @if (primitive.label) {
+            <li class="primitive-chip">
+              <span>{{ primitive.kind }}</span>
+              <strong>{{ primitive.label }}</strong>
+            </li>
+          }
+        }
+      </ul>
+    </section>
+
+    <section class="panel analysis-panel" aria-labelledby="analysis-title">
+      <div class="panel-heading">
+        <h2 id="analysis-title">Starter analysis</h2>
+        <p>Balanced schematic and simulation scope for the first analog milestone.</p>
+      </div>
+
+      <form class="analysis-form" [formGroup]="analysisForm">
+        <label>
+          <span>Time window (ms)</span>
+          <input type="number" formControlName="durationMs" min="4" max="200" />
+        </label>
+        <label>
+          <span>Samples</span>
+          <input type="number" formControlName="sampleCount" min="64" max="400" />
+        </label>
+      </form>
+
+      <div class="component-editor">
+        <div class="component-editor__header">
+          <h3>Component editor</h3>
+          <p>Adjust source and element values in the shared analog model.</p>
+        </div>
+
+        <form class="component-form" [formGroup]="componentForm">
+          @for (
+            component of activeCircuit().components;
+            track trackByComponentId($index, component)
+          ) {
+            <label class="component-form__field">
+              <span>{{ component.label }}</span>
+              <div class="component-form__input-row">
+                <input type="number" [formControlName]="component.id" step="any" />
+                <span class="component-form__unit">{{ component.unit }}</span>
+              </div>
+            </label>
+          }
+        </form>
+      </div>
+
+      <ul class="metric-grid" aria-label="Computed analog metrics">
+        @for (metric of metrics(); track trackByMetric($index, metric)) {
+          <li class="metric-card">
+            <p class="metric-label">{{ metric.label }}</p>
+            <p class="metric-value">{{ formatValue(metric.value) }}</p>
+            <p class="metric-unit">{{ metric.unit }}</p>
+          </li>
+        }
+      </ul>
+
+      <div class="waveform-panel">
+        <div class="waveform-copy">
+          <h3>Waveform trace</h3>
+          <p>{{ waveformSummary() }}</p>
+        </div>
+        <svg
+          class="waveform-svg"
+          viewBox="0 0 620 220"
+          role="img"
+          aria-label="Waveform plot for the selected preset"
+        >
+          <defs>
+            <linearGradient id="wave-gradient" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#fb7185" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="620" height="220" rx="16" ry="16"></rect>
+          <path class="wave-grid" d="M0 110 H620 M0 40 H620 M0 180 H620"></path>
+          <path class="wave-grid" d="M90 0 V220 M310 0 V220 M530 0 V220"></path>
+          <path class="wave-path" [attr.d]="waveformPath()"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel inventory-panel" aria-labelledby="inventory-title">
+      <div class="panel-heading">
+        <h2 id="inventory-title">Phase 1 inventory</h2>
+        <p>Component and scope inventory for the shared analog model.</p>
+      </div>
+
+      <ul class="component-list">
+        @for (component of activeCircuit().components; track component.id) {
+          <li class="component-card">
+            <p class="component-kind">{{ component.kind }}</p>
+            <p class="component-label">{{ component.label }}</p>
+            <p class="component-value">{{ formatValue(component.value) }} {{ component.unit }}</p>
+          </li>
+        }
+      </ul>
+
+      <div class="scope-note">
+        <h3>Implementation note</h3>
+        <p>
+          This slice establishes reusable preset data, renderer capability detection, native WebGPU
+          primitive preview with Canvas fallback, and analysis calculations that Phase 2 Vulkan can
+          validate against.
+        </p>
+        <div class="parity-export">
+          <p>
+            Portable parity pack: {{ parityPackMetadata().presetCount }} presets,
+            {{ parityPackMetadata().fixtureCount }} fixtures, format
+            {{ parityPackMetadata().formatVersion }}.
+          </p>
+          <div class="parity-export__actions">
+            <button type="button" class="parity-export__button" (click)="downloadParityPack()">
+              Download Phase 1 parity pack
+            </button>
+            <label class="parity-export__input">
+              <span>Verify imported parity pack</span>
+              <input
+                type="file"
+                accept="application/json,.json"
+                (change)="importParityPack($event)"
+              />
+            </label>
+          </div>
+          <div
+            class="parity-import-status"
+            [class.parity-import-status--success]="parityImportStatus().tone === 'success'"
+            [class.parity-import-status--warning]="parityImportStatus().tone === 'warning'"
+            [class.parity-import-status--error]="parityImportStatus().tone === 'error'"
+          >
+            <p class="parity-import-status__summary">{{ parityImportStatus().summary }}</p>
+            <p class="parity-import-status__detail">{{ parityImportStatus().detail }}</p>
+            @if (parityImportStatus().importedFormatVersion) {
+              <p class="parity-import-status__detail">
+                Format {{ parityImportStatus().importedFormatVersion }} ·
+                {{ parityImportStatus().importedPresetCount }} presets ·
+                {{ parityImportStatus().importedFixtureCount }} fixtures · Generated
+                {{ parityImportStatus().importedGeneratedAt }}
+              </p>
+            }
+            @if (
+              parityImportStatus().missingPresetIds.length > 0 ||
+              parityImportStatus().extraPresetIds.length > 0 ||
+              parityImportStatus().missingFixtureIds.length > 0
+            ) {
+              <ul class="parity-import-status__list">
+                @if (parityImportStatus().missingPresetIds.length > 0) {
+                  <li>Missing presets: {{ parityImportStatus().missingPresetIds.join(", ") }}</li>
+                }
+                @if (parityImportStatus().extraPresetIds.length > 0) {
+                  <li>Extra presets: {{ parityImportStatus().extraPresetIds.join(", ") }}</li>
+                }
+                @if (parityImportStatus().missingFixtureIds.length > 0) {
+                  <li>Missing fixtures: {{ parityImportStatus().missingFixtureIds.join(", ") }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
