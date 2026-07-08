@@ -87,7 +87,6 @@ describe("AnalogRendererService", () => {
 
     createBuffer.mockClear()
     writeBuffer.mockClear()
-
     ;(
       service as unknown as {
         createVertexBuffer(targetDevice: typeof device, vertices: Float32Array): unknown

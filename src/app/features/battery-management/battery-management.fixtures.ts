@@ -233,7 +233,6 @@ function validateBatteryManagementParityPack(
   )
 
   ;(parityPack["fixtures"] as readonly unknown[]).forEach((fixture) => validateFixture(fixture))
-
   ;(parityPack["fixtures"] as readonly BatteryParityFixture[]).forEach((fixture) => {
     if (!presetIds.has(fixture.presetId)) {
       throw new Error(`Parity fixture presetId ${fixture.presetId} is missing from presets.`)
